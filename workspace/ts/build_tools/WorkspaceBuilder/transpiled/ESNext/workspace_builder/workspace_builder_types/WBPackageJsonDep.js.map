@@ -1,0 +1,1 @@
+{"version":3,"file":"WBPackageJsonDep.js","sourceRoot":"","sources":["../../../../src/workspace_builder/workspace_builder_types/WBPackageJsonDep.ts"],"names":[],"mappings":"AAAA,oEAAoE;AAEpE,MAAM,OAAO,gBAAgB;IAC3B,IAAI,CAAM;IACV,IAAI,CAAM;IAEV,aAAa;IACb;QACE,IAAI,CAAC,IAAI,GAAG,EAAE,CAAC;QACf,IAAI,CAAC,IAAI,GAAG,EAAE,CAAC;IACjB,CAAC;CACF"}
