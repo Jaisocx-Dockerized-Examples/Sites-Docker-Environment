@@ -13,6 +13,7 @@ import { WorkspaceBuilderInterface } from "./workspace_builder_interfaces/Worksp
 
 
 export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
+
   isLocalDevelopment: number;
 
   textEncoder: TextEncoder;
@@ -34,6 +35,9 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
   buildCjsCatalogName: any;
   buildEsmCatalogName: any;
   buildSimpleCatalogName: any;
+
+  _typeToConsole: boolean;
+  _hasException: boolean;
 
 
 
@@ -58,6 +62,9 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     this.buildCjsCatalogName = "";
     this.buildEsmCatalogName = "";
     this.buildSimpleCatalogName = "";
+
+    this._typeToConsole = true;
+    this._hasException = false;
   }
 
 
@@ -68,30 +75,70 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
 
-  setIsLocalDevelopment(isLocalDevelopment: number): WorkspaceBuilderInterface {
+  setIsLocalDevelopment ( isLocalDevelopment: number ): WorkspaceBuilderInterface {
+
+    if ( this._hasException === true ) {
+
+      if ( this._typeToConsole === true ) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
     this.isLocalDevelopment = isLocalDevelopment;
 
-
     return this;
   }
 
 
 
-  setAbsolutePathToProjectRoot(projectRoot: any): WorkspaceBuilderInterface {
+  setAbsolutePathToProjectRoot ( projectRoot: any ): WorkspaceBuilderInterface {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
     this.absolutePathToProjectRoot = projectRoot;
 
-
     return this;
   }
 
 
 
+  // @throws exception
   setAbsolutePath(
     propertyName: any,
     relativePath: any
   ): WorkspaceBuilderInterface {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
+
     if (!this.absolutePathToProjectRoot) {
-      throw new Error("The Absolute Path to Project root is not specified!!!");
+      if ( this._typeToConsole === true ) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Error ( The Absolute Path to Project root wasn't set )]`);
+        this._hasException = true;
+      }
+
+      return this;
     }
 
 
@@ -106,7 +153,19 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
 
-  setRelativePathFromRootTsConfigCatalogPath(relativePath: any): WorkspaceBuilderInterface {
+  setRelativePathFromRootTsConfigCatalogPath ( relativePath: any ): WorkspaceBuilderInterface {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
+
     this.relativePathFromRootTsConfigCatalogPath = relativePath;
     this.setAbsolutePath(
       "absolutePathFromRootTsConfigCatalogPath",
@@ -120,6 +179,17 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
   setRelativePathFromRootLintCatalog(relativePath: any): WorkspaceBuilderInterface {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
     this.relativePathFromRootLintCatalog = relativePath;
     this.setAbsolutePath(
       "absolutePathFromRootLintCatalog",
@@ -133,6 +203,16 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
   setRelativePathFromRootWww(relativePath: any): WorkspaceBuilderInterface {
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
     this.relativePathFromRootWww = relativePath;
     this.setAbsolutePath(
       "absolutePathFromRootWww",
@@ -146,8 +226,18 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
   setBuildCjsCatalogName(catalogName: any): WorkspaceBuilderInterface {
-    this.buildCjsCatalogName = catalogName;
 
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
+    this.buildCjsCatalogName = catalogName;
 
     return this;
   }
@@ -155,8 +245,18 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
   setBuildEsmCatalogName(catalogName: any): WorkspaceBuilderInterface {
-    this.buildEsmCatalogName = catalogName;
 
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
+    this.buildEsmCatalogName = catalogName;
 
     return this;
   }
@@ -164,17 +264,45 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
   setBuildSimpleCatalogName(catalogName: any): WorkspaceBuilderInterface {
-    this.buildSimpleCatalogName = catalogName;
 
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return this;
+    }
+
+
+    this.buildSimpleCatalogName = catalogName;
 
     return this;
   }
 
 
 
+  // @throws exception
   build ( dataJson: any ): any {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
+
     if (!dataJson.packages || 0 === dataJson.packages.length) {
-      throw new Error("no packages array set in BuildData.json");
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Error ( No packages in BuildData.json )] [Path ( workspace/ts/BuildData.json\$packages )]`);
+      }
+
+      return 1;
     }
 
     const packages: any[] = [
@@ -195,11 +323,16 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     ];
 
     if (!packages || 0 === packages.length) {
-      throw new Error("no packages marked to build in the BuildData.json");
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Error ( No packages marked for building in BuildData.json )] [Path ( workspace/ts/BuildData.json\$packages[]build: false )]`);
+      }
+
+      return 1;
     }
 
-    for (let packageJson of packages) {
-      this.buildPackage(
+    for ( let packageJson of packages ) {
+      this.buildPackage (
         packageJson,
         dataJson
       );
@@ -212,50 +345,68 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     packageJson: any,
     dataJson: any
   ): number {
+
+    if (this._hasException === true) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
     let timeStamp: any = (new Date()).toISOString();
 
     console.log("\n\n\n===============================");
-    console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})]`);
+    console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )]`);
     console.log("===============================\n");
 
-    let packagePath: any = path.resolve (
+    let packagePath: any = path.resolve(
       this.absolutePathFromRootWww,
       packageJson.path
     );
 
-    // install or link npm dependencies
-    timeStamp = (new Date()).toISOString();
-    console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})] [Action (Calling npm dependencies install)]`);
-    this.installPackageJsonDeps (
+    //  Install package.json deps in node_modules
+    if (this._typeToConsole === true) {
+      timeStamp = (new Date()).toISOString();
+      console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( Install package.json deps in node_modules... )]`);
+    }
+
+    this.installPackageJsonDeps(
       packageJson,
       packagePath
     );
 
 
-
     let cssImporterConf: any = packageJson["css-importer"];
-    let withCssImporter: boolean = ( ( cssImporterConf !== undefined ) && ( cssImporterConf.build === true ) );
-    let justWithCssImporter: boolean = ( ( packageJson.build === false ) && ( withCssImporter === true ) );
+    let withCssImporter: boolean = ((cssImporterConf !== undefined) && (cssImporterConf.build === true));
+    let justWithCssImporter: boolean = ((packageJson.build === false) && (withCssImporter === true));
 
-    if ( withCssImporter === true ) {
-      timeStamp = (new Date()).toISOString();
-      console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})] [Action (packing css)]`);
-      this.cssImporterRun (
+    if (withCssImporter === true) {
+      if (this._typeToConsole === true) {
+        timeStamp = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( packing css... )]`);
+      }
+
+      this.cssImporterRun(
         cssImporterConf,
         packagePath
       );
     }
 
-    if ( justWithCssImporter === true ) {
+    if (justWithCssImporter === true) {
       return 3;
     }
 
 
     // console output list of files in the package src catalog
-    this.command (
-      packagePath,
-      "ls -lahrts src"
-    );
+    if (this._typeToConsole === true) {
+      this.command (
+        packagePath,
+        "ls -lahrts src"
+      );
+    }
 
     /* if ( dataJson["prettify-typescript"] === true ) {
       timeStamp = (new Date()).toISOString();
@@ -270,9 +421,10 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     } */
 
 
-
-    timeStamp = (new Date()).toISOString();
-    console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})] [Action (ESNext Transpiling TypeScript code)] [Path (${packagePath})]`);
+    if (this._typeToConsole === true) {
+      timeStamp = (new Date()).toISOString();
+      console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( ESNext Transpiling TypeScript code... )] [Path ( ${packagePath} )]`);
+    }
 
     // transpile modern node version compatible
     const tsconfigESNextName: any = "tsconfig.ESNext.json";
@@ -301,9 +453,12 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
     // link this package for usage in local development in other .ts files
     if (this.getIsLocalDevelopment()) {
-      timeStamp = (new Date()).toISOString();
-      console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})] [Action (npm link package ${packageJson.name} for local usage with other)]`);
-      this.command(
+      if (this._typeToConsole === true) {
+        timeStamp = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Actions start ( npm link package ${packageJson.name} for local imports... )]`);
+      }
+
+      this.command (
         packagePath,
         "npm link"
       );
@@ -312,14 +467,20 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
     // building simple .js files to use in example.hml via <script src="...js"
     if ( packageJson["build-simple-enable"] === true ) {
-      timeStamp = (new Date()).toISOString();
-      console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})] [Action (building simple .js for usage in .html in script tag as src)]`);
+      if (this._typeToConsole === true) {
+        timeStamp = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( building simple .js for html tag <script> ...)]`);
+      }
+
       this.buildSimple (
         packageJson,
         packagePath
       ).then( ( n: number) => {
-          console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})] [Action (Simple .js finish)]`);
-          return n;
+        if (this._typeToConsole === true) {
+          console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action finish ( Simple .js for html tag <script> )]`);
+        }
+
+        return n;
       } );
     }
 
@@ -333,6 +494,18 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     packageJson: any,
     packagePath: any
   ): number {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
+
     let dependencyCatalogPath: any = "";
     let localDependency: WBPackageJsonDep = ( new WBPackageJsonDep() );
     let timeStamp: string = "";
@@ -340,23 +513,30 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     const dependencies: WBPackageJsonDep[] = ( packageJson["dependencies"] || ( new Array() ) as WBPackageJsonDep[] );
 
     if ( dependencies.length !== 0 ) {
-      timeStamp = (new Date()).toISOString();
-      console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${packageJson.name})] [Action (Installing npm dependencies)] [Path (${packagePath}...)]`);
-
-      if (this.getIsLocalDevelopment()) {
+      if (this._typeToConsole === true) {
         timeStamp = (new Date()).toISOString();
-        console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${packageJson.name})] [Action (Local dev mode npm link method chosen)]`);
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Action start ( Install npm deps... )] [Path (${packagePath}...)]`);
+      }
+
+      if ( this.getIsLocalDevelopment() ) {
+        if (this._typeToConsole === true) {
+          timeStamp = (new Date()).toISOString();
+          console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Action ( Local dev mode npm link method chosen )]`);
+        }
 
         const localDependenciesNames: any[] = [];
 
         for (localDependency of dependencies) {
-          dependencyCatalogPath = path.resolve (
+          dependencyCatalogPath = path.resolve(
             this.absolutePathFromRootWww,
             localDependency.path
           );
 
-          timeStamp = (new Date()).toISOString();
-          console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${packageJson.name})] [Action (cd; npm link in catalog)] [Path (${dependencyCatalogPath})]`);
+          if (this._typeToConsole === true) {
+            timeStamp = (new Date()).toISOString();
+            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Action start ( cd; npm link... )] [Path (${dependencyCatalogPath})]`);
+          }
+
           this.command(
             dependencyCatalogPath,
             `cd "${dependencyCatalogPath}"; npm link`
@@ -366,24 +546,34 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
         const packagesToLinkJoined: any = localDependenciesNames.join(" ");
         const npmLinkCommand: any = `cd "${packagePath}"; npm link ${packagesToLinkJoined}`;
-        console.log(`${npmLinkCommand}`);
+
+        if (this._typeToConsole === true) {
+          console.log(`${npmLinkCommand}`);
+        }
+
         this.command(
           packagePath,
           npmLinkCommand
         );
 
       } else {
-        timeStamp = (new Date()).toISOString();
-        console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${packageJson.name})] [No Action (npm install from npm registry)]`);
+
+        if (this._typeToConsole === true) {
+          timeStamp = (new Date()).toISOString();
+          console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [No Action ( npm i from npm registry )]`);
+        }
 
         //for (dependencyName of dependencies) {
         //dependencyCatalogPath = rootPath + dependencyCatalogPath;
         //execSync('npm run build', { cwd: packagePath, stdio: 'inherit', , shell: '/usr/bin/env bash' }); // Run the build command
         //}
       }
+
     } else {
-      timeStamp = (new Date()).toISOString();
-      console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${packageJson.name})] [Info (No dependencies were set in BuildData.json)]`);
+      if ( this._typeToConsole === true ) {
+        timeStamp = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Info ( No package.json deps were set in BuildData.json )] [Path ( workspace/ts/BuildData.json\$packages.name:${packageJson.name} )]`);
+      }
     }
 
     return 1;
@@ -391,10 +581,22 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
 
+  // @throws exception
   async buildSimple (
     packageJson: any,
     packagePath: any
   ): Promise<number> {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
 
     // let buildFileName: any = '';
     let buildCatalogPath: any = "";
@@ -410,15 +612,24 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     let timeStamp: string = "";
 
     if (!buildFiles || (0 === buildFiles.length)) {
-      timeStamp = (new Date()).toISOString();
-      throw new Error(`Jaisocx Project Builder [${timeStamp}] [Package (${packageJson.name})] [Errpr (no "build-files" array found for building Simple)]`);
+      if (this._typeToConsole === true) {
+        timeStamp = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( no "build-files" array found for building Simple )]`);
+      }
+
+      this._hasException = true;
+      return 1;
     }
 
-    buildCatalogPath    = packagePath + "/" + this.buildEsmCatalogName;
+    buildCatalogPath = packagePath + "/" + this.buildEsmCatalogName;
 
     if (false === fs.existsSync(buildCatalogPath)) {
-      timeStamp = (new Date()).toISOString();
-      throw new Error(`Jaisocx Project Builder [${timeStamp}] [Package (${packageJson.name})] [Errpr (no build catalog found: ${buildCatalogPath})]`);
+      if (this._typeToConsole === true) {
+        timeStamp = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name})] [Errpr ( no build catalog found: ${buildCatalogPath} )]`);
+      }
+      this._hasException = true;
+      return 1;
     }
     buildSimpleCatalogPath = packagePath + "/" + this.buildSimpleCatalogName;
 
@@ -454,13 +665,21 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
       let findIndexOpts: any = {
         "tokens": [
-            "\n",
             "export class "
         ],
         "bbTokens": [],
-        "firstByte": 13,
+        "firstByte": ( new String("e") ).charAt(0),
         "lookupBbuf": fileTranspiledBitsBuf
       };
+
+      if (this._typeToConsole === true) {
+        console.log (
+          "debug: Jaisocx Workspace Builder buildSimple",
+          {
+            findIndexOpts
+          }
+        );
+      }
 
       findIndexOpts.bbTokens = findIndexOpts.tokens.map (
           ( ci_token: string ) => {
@@ -469,6 +688,126 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
           }
       );
       findIndexOpts.firstByte = findIndexOpts.bbTokens[0][0];
+
+      if (this._typeToConsole === true) {
+        console.log (
+          "debug: Jaisocx Workspace Builder buildSimple",
+          {
+            findIndexOpts
+          }
+        );
+      }
+
+
+
+      let tbOfEntries: number[] = ( ( new Array() ) as number[] );
+      let lookupSymbol: number = findIndexOpts.firstByte;
+      let fileBytesNumber: number = findIndexOpts.lookupBbuf.length;
+      let fileBytesLastIx: number = ( fileBytesNumber - 1 );
+      let counter: number = 1;
+      let ix: number = 1;
+      let decr: number = 2;
+      let MAX_COUNTER: number = 0;
+      let maxCounter: number = ( fileBytesNumber + decr );
+      if ( maxCounter > MAX_COUNTER ) {
+        maxCounter = MAX_COUNTER;
+      }
+
+      if ( counter <= maxCounter ) {
+        return 3;
+      }
+
+
+      let b: number = 1;
+      let equals: boolean = true;
+      ci_a_marker:   while ( counter < maxCounter ) {
+        counter++;
+        if ( counter >= maxCounter ) {
+          break ci_a_marker;
+        }
+
+        ix = ( counter - decr );
+        if ( ix > fileBytesLastIx ) {
+          break ci_a_marker;
+        }
+
+        b = fileTranspiledBitsBuf[ ix ];
+        equals = ( b === lookupSymbol );
+        if ( equals === true ) {
+          tbOfEntries.push ( ix );
+        }
+
+        continue ci_a_marker;
+      }
+
+
+
+      let tbLastIx: number = ix;
+      maxCounter = ( tbLastIx + 1 + decr );
+      if ( maxCounter > MAX_COUNTER ) {
+        maxCounter = MAX_COUNTER;
+      }
+      counter = 1;
+      ix = 1;
+      b = 1;
+      lookupSymbol = 1;
+      let tbIx: number = 1;
+
+      let token: number[] = findIndexOpts.bbTokens[0];
+      let offsetOfToken: number = 1;
+      let tokenCounter: number = 1;
+      let tokenIx: number = 1;
+      let tokenLastIx: number = ( token.length - 1 );
+      let bbufIx: number = 1;
+      let bbufOffsetOfToken: number = 1;
+
+      ci_b_marker:   while ( counter < maxCounter ) {
+        counter++;
+        if ( counter >= maxCounter ) {
+          break ci_b_marker;
+        }
+
+        tbIx = ( counter - decr );
+        if ( tbIx > tbLastIx ) {
+          break ci_b_marker;
+        }
+        bbufIx = tbOfEntries[ tbIx ];
+
+
+
+        let ci_c_MaxCounter: number = 1;
+        tokenCounter = 1;
+        // ci_c_marker:  while ( tokenCounter < token.length ) {
+        //   tokenCounter++;
+        //   if ( tokenCounter >= maxCounter ) {
+        //     break ci_c_marker;
+        //   }
+        //
+        //   tokenIx = ( tokenCounter - decr );
+        //   if ( tokenIx >= ci_c_MaxCounter ) {
+        //     break ci_c_marker;
+        //   }
+        //
+        //
+        //   continue ci_c_marker;
+        // }
+        //
+        // if ( tokenIx > tbLastIx ) {
+        //   break ci_b_marker;
+        // }
+        //
+        // b = fileTranspiledBitsBuf[ bbufIx ];
+        //
+        // equals = ( b === lookupSymbol );
+        /* if ( equals === true ) {
+          // tbOfEntries.push ( ix );
+        } */
+
+        continue ci_b_marker;
+      }
+
+
+
 
       let classExportIndexOf: number = fileTranspiledBitsBuf.findIndex (
           (
@@ -531,7 +870,13 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         }
 
         if ( isFilewriteError === true ) {
-            throw new Error( "Couldn't write file" );
+          if (this._typeToConsole === true) {
+            timeStamp = (new Date()).toISOString();
+            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( Couldn't write file )] [Path ( ${buildSimpleFilePath} )]`);
+          }
+
+          this._hasException = true;
+          return 1;
         }
 
 
@@ -552,28 +897,37 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         }
 
         if ( isFileHandleOpenError === true ) {
-            try {
-                // @ts-ignore
-                await loc_fileHandle.close();
-            } catch ( errFileHanldeClose ) {
-                console.log ( errFileHanldeClose );
-            }
+          try {
+            // @ts-ignore
+            await loc_fileHandle.close();
+          } catch (errFileHanldeClose) {
+            console.log(errFileHanldeClose);
+          }
 
-            throw new Error( "Couldn't open file handle" );
+          if (this._typeToConsole === true) {
+            timeStamp = (new Date()).toISOString();
+            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( Couldn't open file for writing )] [Path ( ${buildSimpleFilePath} )]`);
+          }
+
+          this._hasException = true;
+          return 1;
         }
 
 
 
         isFilewriteError = false;
         try {
-            // @ts-ignore
-            let loc_fwrite: { bytesWritten: number, buffer: Uint8Array<ArrayBufferLike> } = await loc_fileHandle.write (
-                fileTranspiledBitsBuf,
-                0,
-                ( fileTranspiledBitsBuf.byteLength - classExportIndexOf - 1 ),
-                classExportIndexOf
-            );
-            console.log ( loc_fwrite );
+          // @ts-ignore
+          let loc_fwrite: { bytesWritten: number, buffer: Uint8Array<ArrayBufferLike> } = await loc_fileHandle.write(
+            fileTranspiledBitsBuf,
+            0,
+            (fileTranspiledBitsBuf.byteLength - classExportIndexOf - 1),
+            classExportIndexOf
+          );
+
+          if ( this._typeToConsole === true ) {
+            console.log(loc_fwrite);
+          }
 
         } catch ( errWrite ) {
             isFilewriteError = true;
@@ -588,7 +942,13 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         }
 
         if ( isFilewriteError === true ) {
-            throw new Error( "Simple build file couldn't be written." );
+          if (this._typeToConsole === true) {
+            timeStamp = (new Date()).toISOString();
+            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( couldn't write simple .js file )] [Path ( ${buildSimpleFilePath} )]`);
+          }
+
+          this._hasException = true;
+          return 1;
         }
 
     }
@@ -598,15 +958,22 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
   }
 
 
-  /**
-   *
-   * @param confNodeCss: any|undefined = packageJson["css-importer"];
-   * @param packagePath
-   */
+
   cssImporterRun (
     confNodeCss: any,
     packagePath: any
   ): number {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
 
     // console.info(
     //   confNodeCss,
@@ -639,6 +1006,17 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     tsconfigCatalogPath: any,
     tsconfigFileName: any
   ): any {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
     const consoleCommand: any = `cd "${tsconfigCatalogPath}" && tsc -p "${tsconfigFileName}"`;
 
     return this.command (
@@ -654,47 +1032,71 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     tsconfigPath: any,
     locale: any
   ): any {
-    const tsconfigJson: any = fs.readFileSync(tsconfigPath);
-    const tsconfig: any = JSON.parse(tsconfigJson);
-    const compilerOptions: any = tsconfig["compilerOptions"];
 
-    if (!compilerOptions) {
-      throw new Error(`Typescript config file has no compilerOptions, or was not found at: ${tsconfigPath}` );
-    }
-    const transpileOptions: any[] = [
-        `--locale ${locale}`
-    ];
-
-    for (let compilerOptionName in compilerOptions) {
-      let tsConfigOptionValue: any = compilerOptions[compilerOptionName];
-      let compilerOptionValue: string = "";
-      if ( Array.isArray( tsConfigOptionValue ) === true ) {
-          tsConfigOptionValue = compilerOptions[compilerOptionName].join( ", " );
-      } else {
-          tsConfigOptionValue = compilerOptions[compilerOptionName];
+    if (this._hasException === true) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
       }
 
-      compilerOptionValue = [ '"',  tsConfigOptionValue, '"' ].join( "" );
-
-      transpileOptions.push(`--${compilerOptionName} ${compilerOptionValue} \\\n  ` );
+      return 1;
     }
 
-    const filesAndCatalogsList: any[] = fs.readdirSync (
+
+    const tsconfigJson: any = fs.readFileSync(tsconfigPath);
+    const tsconfig: any = JSON.parse(tsconfigJson);
+    const compilerOptions: any = tsconfig && tsconfig["compilerOptions"];
+
+    if (!compilerOptions) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packagePath} )] [Errpr ( Typescript config file has no compilerOptions, or was not found )] [Path ( ${tsconfigPath} )]`);
+      }
+
+      this._hasException = true;
+      return 1;
+    }
+
+
+    const transpileOptions: any[] = [
+      `     --locale \"${locale}\" \\\n`
+    ];
+
+    let compilerOptionValue: String = (new String());
+    let compilerOptionLine: String = (new String());
+
+
+    for (let compilerOptionName in compilerOptions) {
+
+      let tsConfigOptionValue: any = compilerOptions[compilerOptionName];
+
+      if (Array.isArray(tsConfigOptionValue) === true) {
+        tsConfigOptionValue = compilerOptions[compilerOptionName].join(", ");
+      } else {
+        tsConfigOptionValue = compilerOptions[compilerOptionName];
+      }
+
+      compilerOptionValue = ['"', tsConfigOptionValue, '"'].join('');
+      compilerOptionLine = ['     --', compilerOptionName, ' ', compilerOptionValue, " \\\n"].join('');
+      transpileOptions.push(compilerOptionLine);
+    }
+
+    const filesAndCatalogsList: any[] = fs.readdirSync(
       `${packagePath}/src`,
       {recursive: true}
-    )  as string[];
+    ) as string[];
 
     if (!filesAndCatalogsList || filesAndCatalogsList.length === 0) {
       return null;
     }
 
     const filesList: any[] = filesAndCatalogsList.filter((filePath) => {
-      let extensionStart: number = filePath.lastIndexOf( "." ) + 1;
-      let extension: string = filePath.substring( extensionStart );
+      let extensionStart: number = filePath.lastIndexOf(".") + 1;
+      let extension: string = filePath.substring(extensionStart);
 
-      let isTypescript: boolean = ( ( extension === "ts" ) || ( extension === "tsx" ) || ( extension === "js" ) || ( extension === "mjs" ) || ( extension === "cjs" ) );
+      let isTypescript: boolean = ((extension === "ts") || (extension === "tsx") || (extension === "js") || (extension === "mjs") || (extension === "cjs"));
 
-      if ( isTypescript === false ) {
+      if (isTypescript === false) {
         return isTypescript;
       }
 
@@ -706,17 +1108,15 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     });
 
 
-    // const packagePathRelative = packagePath.replace(
-    //   `${this.absolutePathToProjectRoot}/`,
-    //   "");
-    //const filesListJoinedString: any = `${packagePathRelative}/src/` + filesList.join(` ${packagePathRelative}/src/`);
-    const filesListJoinedString: any = "\" \\\n  ./src/" + filesList.join("\" \\\n  \"./src/") + "\"";
-    const transpileOptionsString: any = transpileOptions.join(" ");
-
+    const transpileOptionsString: any = transpileOptions.join('');
+    const filesListJoinedString: any = ['  ', '"./src/', filesList.join("\" \\\n   \"./src/"), '"'].join('');
 
     // cd packagePath ensures usage of package.json installed deps for this exact subpackage.
-    const transpileCommand: any = `cd "${packagePath}"; npx tsc  ${transpileOptionsString}  ${filesListJoinedString}`;
-    console.log( { transpileCommand } );
+    const transpileCommand: any = [ "cd ", '"', packagePath, '"', " && \\\n", '  npx tsc ', transpileOptionsString, ' ', filesListJoinedString ].join('');
+
+    if ( this._typeToConsole === true ) {
+      console.log(("\n\n" + transpileCommand));
+    }
 
     return this.command (
       `${packagePath}`,
@@ -730,11 +1130,23 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     configCatalogPath: any,
     consoleCommand: any
   ): any {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
+
     let result: any = null;
     try {
-      result = execSync(
+      result = execSync (
         consoleCommand,
-        this.getSpawnSyncPayload(configCatalogPath)
+        this.getSpawnSyncPayload (configCatalogPath)
       );
     } catch (e: any) {
       result = e;
@@ -746,7 +1158,19 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
 
-  getSpawnSyncPayload(contextRoot: any): any {
+  getSpawnSyncPayload ( contextRoot: any ): any {
+
+    if ( this._hasException === true ) {
+      if (this._typeToConsole === true) {
+        let timeStamp: string = (new Date()).toISOString();
+        console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
+      }
+
+      return 1;
+    }
+
+
+
     return {
       cwd: contextRoot,
       stdio: "inherit",
@@ -759,8 +1183,5 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
   }
 
 }
-
-
-
 
 

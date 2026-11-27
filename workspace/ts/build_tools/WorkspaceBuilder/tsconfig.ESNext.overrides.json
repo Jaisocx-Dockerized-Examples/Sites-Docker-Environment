@@ -12,9 +12,7 @@
   },
   "include": [
     "*.ts",
-    "*.tsx",
-    "**/*.ts",
-    "**/*.tsx",
+    "**/*.ts"
   ],
   "exclude": [
     "cloned_repos",

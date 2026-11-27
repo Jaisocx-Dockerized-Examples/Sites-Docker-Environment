@@ -16,6 +16,8 @@ export declare class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     buildCjsCatalogName: any;
     buildEsmCatalogName: any;
     buildSimpleCatalogName: any;
+    _typeToConsole: boolean;
+    _hasException: boolean;
     constructor();
     getIsLocalDevelopment(): number;
     setIsLocalDevelopment(isLocalDevelopment: number): WorkspaceBuilderInterface;
@@ -31,11 +33,6 @@ export declare class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     buildPackage(packageJson: any, dataJson: any): number;
     installPackageJsonDeps(packageJson: any, packagePath: any): number;
     buildSimple(packageJson: any, packagePath: any): Promise<number>;
-    /**
-     *
-     * @param confNodeCss: any|undefined = packageJson["css-importer"];
-     * @param packagePath
-     */
     cssImporterRun(confNodeCss: any, packagePath: any): number;
     transpileTypeScriptSources(tsconfigCatalogPath: any, tsconfigFileName: any): any;
     transpileTypescriptSourcesWithPath(packagePath: any, tsconfigPath: any, locale: any): any;
