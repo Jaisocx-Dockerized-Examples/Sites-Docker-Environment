@@ -467,7 +467,7 @@ addEventHandler(
 
 
 
-6. **Fine Tuning ProjectBuilder's Config**. In the config file `BuildData.json` there are new features to fine tune the ts build.
+6. **Fine Tuning WorkspaceBuilderCls's Config**. In the config file `BuildData.json` there are new features to fine tune the ts build.
 
     6.1. `build-simple-enable` works. Turns on writes .js files listed in `"build-files"`. Path is: `${packageRoot}/transpiled/Simple`.
 

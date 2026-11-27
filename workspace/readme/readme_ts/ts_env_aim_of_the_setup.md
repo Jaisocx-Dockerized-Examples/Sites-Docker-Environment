@@ -42,7 +42,7 @@ Building Project to keep availble reusable ts | js packages for good. You are fr
 
 ## TS | JS development infrastructure 
 
-### TS Transpiler conf and ProjectBuilder
+### TS Transpiler conf and WorkspaceBuilderCls
 
 #### Legacy CommonJS
 #### ESNext

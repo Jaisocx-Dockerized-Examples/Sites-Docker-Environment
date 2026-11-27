@@ -125,14 +125,10 @@ fi
 
 echo "debugInspectOption: ${debugInspectOption}"
 
-commandToRun="cd "${IN_DOCKER_WORKSPACE_VOLUME}/${packagePath}" && node ${debugInspectOption} "./${transpiledJsSourcesLocalPathInPackage}/${script}""
-
-
-
 hostScriptPath="$(realpath "${WORKSPACE_VOLUME}")/${packagePath}/${transpiledJsSourcesLocalPathInPackage}/${script}"
 dockerScriptPath="${IN_DOCKER_WORKSPACE_VOLUME}/${packagePath}/${transpiledJsSourcesLocalPathInPackage}/${script}"
 
-
+commandToRun="cd "${IN_DOCKER_WORKSPACE_VOLUME}/${packagePath}"; node ${debugInspectOption} "${dockerScriptPath}""
 
 echo "Script Path: ${hostScriptPath}"
 echo "Script Path in docker ts: ${dockerScriptPath}"

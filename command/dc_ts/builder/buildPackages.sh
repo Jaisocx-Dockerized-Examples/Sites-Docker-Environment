@@ -76,7 +76,7 @@ fi
 
  "${jsInvokePath}" "${commandLineArgs}" \
     --Root="${IN_DOCKER_WORKSPACE_VOLUME}" \
-    --packagePath="ts/build_tools/ProjectBuilder" \
+    --packagePath="ts/build_tools/WorkspaceBuilder" \
     --script="cli/run.js" \
       --ProjectRoot="${IN_DOCKER_WORKSPACE_VOLUME}/ts" \
       --BuildData="${IN_DOCKER_WORKSPACE_VOLUME}/ts/BuildData.json" \

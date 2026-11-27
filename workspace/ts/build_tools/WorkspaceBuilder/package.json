@@ -1,0 +1,25 @@
+{
+  "name": "@jaisocx/workspace_builder",
+  "version": "2.1.0",
+  "author": "Jaisocx",
+  "private": false,
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "exports": {
+    "require": "./transpiled/CommonJS/index.js",
+    "import": "./transpiled/ESNext/index.js"
+  },
+  "files": [
+    "example_root_files",
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+    "tsconfig.CommonJS.overrides.json",
+    "tsconfig.ESNext.overrides.json"
+  ],
+  "dependencies": {
+    "@jaisocx/css-importer": "^1.4.1",
+    "@jaisocx/file-writer": "^1.2.2"
+  }
+}

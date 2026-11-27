@@ -132,7 +132,7 @@ and the **node library** `@jaisocx/command-line`.
    in a `.ts` file in folder `workspace/ts/cloned_repos/jaisocx_sitestools/console/JsInvoke/src/`
    like in example: `invokeCssImporter.ts`
 
-2. **transpile** on demand with ProjectBuilder.
+2. **transpile** on demand with WorkspaceBuilderCls.
 
 > since 2025 node invokes both, javascript and typescript,
 > and in this project typescript via node didn't test yet.
@@ -178,7 +178,7 @@ The example is thought for copy and save as other **bash** script in the same fo
 hardcoding there other command line args, for calling another `.js` file.
 
 The reusable via copy/paste working `bash` example to invoke a custom bash script,
-however nearly same like in ProjectBuilder's `ts` code,
+however nearly same like in WorkspaceBuilderCls's `ts` code,
 on the imported to `node_modules/@jaisocx/css-importer`,
 available in typescript code,
 the typescript package `@jaisocx/css-importer`:

@@ -17,9 +17,9 @@ fi
 
 
 export NODE_OPTIONS="--no-warnings"
-node --inspect-brk=0.0.0.0:9229 "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/ProjectBuilder/transpiled/${ts_conf_version}/cli/debug_and_test.js"
+node --inspect-brk=0.0.0.0:9229 "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/WorkspaceBuilder/transpiled/${ts_conf_version}/cli/debug_and_test.js"
     --Root="${IN_DOCKER_WORKSPACE_VOLUME}" \
-    --packagePath="ts/build_tools/ProjectBuilder" \
+    --packagePath="ts/build_tools/WorkspaceBuilder" \
     --script="cli/run.js" \
       --ProjectRoot="${IN_DOCKER_WORKSPACE_VOLUME}/ts" \
       --BuildData="${IN_DOCKER_WORKSPACE_VOLUME}/ts/BuildData.json" \

@@ -1,5 +1,6 @@
 {
   "npm-registry-name": "@jaisocx",
+  "locale": "DE_CH",
   "prettify-typescript": false,
   "packages": [
     {

@@ -1,0 +1,30 @@
+{
+  "extends": "/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.ESNext.json",
+  "compilerOptions": {
+    "paths": {
+      "node_modules": ["../../node_modules/", "./node_modules/"],
+      "tsconfig.json": ["/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.ESNext.json"]
+    },
+    "rootDir": "./src/",
+    "declarationDir": "transpiled/ESNext/",
+    "outDir": "transpiled/ESNext/",
+    "types": [ "/opt/jaisocx/sites_docker_environment/workspace/ts/node_modules/@types/node/" ]
+  },
+  "include": [
+    "*.ts",
+    "*.tsx",
+    "**/*.ts",
+    "**/*.tsx",
+  ],
+  "exclude": [
+    "cloned_repos",
+    "node_modules",
+    "transpiled",
+    "example_root_files",
+    "*.json",
+    "**/*.json",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/*.md"
+  ]
+}

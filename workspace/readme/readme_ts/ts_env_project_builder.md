@@ -19,7 +19,7 @@
 
 
 
-# HOW TO develop in typescript with ProjectBuilder
+# HOW TO develop in typescript with WorkspaceBuilderCls
 
 
   **Notice to code prettifier**
@@ -149,25 +149,25 @@
 
 
 ## Customisation
-  > customising `.js` builds and other tasks, by customizing the **ProjectBuilder**
+  > customising `.js` builds and other tasks, by customizing the **WorkspaceBuilderCls**
 
   In the terminal change to
   
   `workspace/ts/build_tools`
   
-  this is the root catalog of ProjectBuilder tool.
+  this is the root catalog of WorkspaceBuilderCls tool.
   
   Here resides .ts code:
   
   `workspace/ts/build_tools/ProjectBuilder/src/ProjectBuilder.ts`
   
-  to transpile ProjectBuilder typescript code, if modified it,
+  to transpile WorkspaceBuilderCls typescript code, if modified it,
   
   ```bash
     ./buildProjectBuilder.sh
   ```
 
-  Then, You can use Your new ProjectBuilder version to build Your packages in this project:
+  Then, You can use Your new WorkspaceBuilderCls version to build Your packages in this project:
 
   ```bash
     ./buildPackages.sh
@@ -177,7 +177,7 @@
 
 ## New Building
 
-  - **ProjectBuilder**: Your other local dependencies must be linked. Use ProjectBuilder like documented above.
+  - **WorkspaceBuilderCls**: Your other local dependencies must be linked. Use WorkspaceBuilderCls like documented above.
 
   - **A library by Webpack**: building a `bundle.js` by **webpack**:
 

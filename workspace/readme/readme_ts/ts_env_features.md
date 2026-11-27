@@ -40,7 +40,7 @@
 
   3.5. **npm** command line interface. npm --version: 10.9.2.
 
-  3.6. **yarn@4.9.1** package manager is installed in the node docker service, however is not used by ProjectBuilder. You are free to rebuild the PackageBuilder to use yarn. I shall note to develop .env setting for the choice of npm or yarn.
+  3.6. **yarn@4.9.1** package manager is installed in the node docker service, however is not used by WorkspaceBuilderCls. You are free to rebuild the PackageBuilder to use yarn. I shall note to develop .env setting for the choice of npm or yarn.
 
   3.7. **Express@5.1.0** NodeJS Framework example application in `workspace/ts/express/app` http://localhost:3000/
 

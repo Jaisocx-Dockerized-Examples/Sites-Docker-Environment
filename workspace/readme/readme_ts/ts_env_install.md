@@ -430,15 +430,15 @@
     
     
     
-    # the Typescript ProjectBuilder setting,
-    # ESNext is for running ProjectBuilder with a later node ver.,
+    # the Typescript WorkspaceBuilderCls setting,
+    # ESNext is for running WorkspaceBuilderCls with a later node ver.,
     # and CommonJS on the machines with the earlier node ver. installed.
-    # this variable sets, what ProjectBuilder compiled version will be called.
+    # this variable sets, what WorkspaceBuilderCls compiled version will be called.
     # ESNext is preferred, when You have the Node version 23.3 and above, since this ESNext build was done with Node v23.3.0
     tsconfigVersion="ESNext"
     tsServicePathCdn="/opt/jaisocx/sites_docker_environment/workspace/ts/cdn"
     
-    # the constants for the docker compose and the ProjectBuilder used with buildPacks.sh
+    # the constants for the docker compose and the WorkspaceBuilderCls used with buildPacks.sh
     # buildPacks.sh is to build the node projects, written in ts and js.
     
     # docker-compose.yml ts service:

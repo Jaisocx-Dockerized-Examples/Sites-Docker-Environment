@@ -30,7 +30,7 @@
 ## Status of webpack support in this project
 
 - Under development, however the example is working well.
-- Centrally it is **not enabled**, the `build-webpack/bundle.js` is **not** being produced now by **ProjectBuilder** in each example module.
+- Centrally it is **not enabled**, the `build-webpack/bundle.js` is **not** being produced now by **WorkspaceBuilderCls** in each example module.
 
 - It seems, `index.ts` for import statements in other `.ts` files must be different, than `bundle.ts` file, used to build a webpack's `bundle.js` to include in a `.html` page in `<script src="..../bundle.js">`.
 
