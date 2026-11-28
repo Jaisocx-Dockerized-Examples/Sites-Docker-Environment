@@ -84,4 +84,4 @@ fi
 
 exit 0;
 
-
+--BuildData=/Users/illiapolianskyi/Projects/Projects2025/SitesTechno/MotivationSchreiben/workspace/ts/BuildData.json --packagePath=ts/build_tools/WorkspaceBuilder/ --PackagesPath=/Users/illiapolianskyi/Projects/Projects2025/SitesTechno/MotivationSchreiben/workspace/ts/cloned_repos/jaisocx_sitestools/ --ProjectRoot=/Users/illiapolianskyi/Projects/Projects2025/SitesTechno/MotivationSchreiben/workspace/ts/ --Root=/Users/illiapolianskyi/Projects/Projects2025/SitesTechno/MotivationSchreiben/workspace/ --script=cli/run.js

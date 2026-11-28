@@ -18,6 +18,7 @@ export declare class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     buildSimpleCatalogName: any;
     _typeToConsole: boolean;
     _hasException: boolean;
+    _poc_log_infos: any[];
     constructor();
     getIsLocalDevelopment(): number;
     setIsLocalDevelopment(isLocalDevelopment: number): WorkspaceBuilderInterface;
@@ -33,6 +34,10 @@ export declare class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     buildPackage(packageJson: any, dataJson: any): number;
     installPackageJsonDeps(packageJson: any, packagePath: any): number;
     buildSimple(packageJson: any, packagePath: any): Promise<number>;
+    tokenLookupOffset(in_token: number[], in_bbuf: Uint8Array, in_offset_token: number, in_offset_bbuf: number, in_bytes_number: number): {
+        numberOfBytes: number;
+        tokenFound: boolean;
+    };
     cssImporterRun(confNodeCss: any, packagePath: any): number;
     transpileTypeScriptSources(tsconfigCatalogPath: any, tsconfigFileName: any): any;
     transpileTypescriptSourcesWithPath(packagePath: any, tsconfigPath: any, locale: any): any;

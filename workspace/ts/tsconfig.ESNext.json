@@ -36,7 +36,7 @@
     "pretty": true,
     "listEmittedFiles": false,
     "listFiles": false,
-    "diagnostics": true,
+    "diagnostics": false,
     "extendedDiagnostics": false,
     "explainFiles": false,
     "traceResolution": false,

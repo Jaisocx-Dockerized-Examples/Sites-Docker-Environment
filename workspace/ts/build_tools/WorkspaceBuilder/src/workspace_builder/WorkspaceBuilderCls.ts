@@ -38,6 +38,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
   _typeToConsole: boolean;
   _hasException: boolean;
+  _poc_log_infos: any[];
 
 
 
@@ -46,7 +47,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     this.textEncoder = ( new TextEncoder() );
     this.textDecoder = ( new TextDecoder() );
 
-    this.cssImporters = (( new Array() ) as CssImporter[] );
+    this.cssImporters = ( ( new Array() ) as CssImporter[] );
 
     this.absolutePathToProjectRoot = "";
 
@@ -65,6 +66,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
     this._typeToConsole = true;
     this._hasException = false;
+    this._poc_log_infos = ( new Array() );
   }
 
 
@@ -589,17 +591,18 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
     if ( this._hasException === true ) {
       if (this._typeToConsole === true) {
-        let timeStamp: string = (new Date()).toISOString();
+        let timeStamp: string = ( new Date() ).toISOString();
         console.log(`Jaisocx Project Builder [${timeStamp}] [Exit on exception before...]`);
       }
 
       return 1;
     }
 
-
-
-    // let buildFileName: any = '';
     let buildCatalogPath: any = "";
+    let loc_logging_infos: any[] = ( new Array(1) );
+    if ( this._typeToConsole === true ) {
+      loc_logging_infos = ( new Array(50) );
+    }
 
 
     //let buildFilePath: any = '';
@@ -613,7 +616,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
     if (!buildFiles || (0 === buildFiles.length)) {
       if (this._typeToConsole === true) {
-        timeStamp = (new Date()).toISOString();
+        timeStamp = ( new Date() ).toISOString();
         console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( no "build-files" array found for building Simple )]`);
       }
 
@@ -623,49 +626,51 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
     buildCatalogPath = packagePath + "/" + this.buildEsmCatalogName;
 
-    if (false === fs.existsSync(buildCatalogPath)) {
+    if (false === fs.existsSync (buildCatalogPath)) {
       if (this._typeToConsole === true) {
-        timeStamp = (new Date()).toISOString();
-        console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name})] [Errpr ( no build catalog found: ${buildCatalogPath} )]`);
+        timeStamp = ( new Date() ).toISOString();
+        console.log (`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name})] [Errpr ( no build catalog found: ${buildCatalogPath} )]`);
       }
       this._hasException = true;
       return 1;
     }
     buildSimpleCatalogPath = packagePath + "/" + this.buildSimpleCatalogName;
 
-    if (false === fs.existsSync(buildSimpleCatalogPath)) {
-      this.command(
+    if (false === fs.existsSync (buildSimpleCatalogPath)) {
+      this.command (
         packagePath,
         `mkdir -p "${buildSimpleCatalogPath}"`
       );
     }
 
     for (const buildFileName of buildFiles) {
+
       const buildFilePath: any        = buildCatalogPath + "/" + buildFileName;
       const buildSimpleFilePath: any  = buildSimpleCatalogPath + "/" + buildFileName;
 
-      if (true === fs.existsSync(buildSimpleFilePath)) {
-        this.command(
+      if (true === fs.existsSync (buildSimpleFilePath)) {
+        this.command (
           packagePath,
           `rm "${buildSimpleFilePath}"`
         );
       }
 
-      const fileSimplePathDir: any = path.parse(buildSimpleFilePath).dir;
+      const fileSimplePathDir: any = path.parse (buildSimpleFilePath).dir;
 
-      if (false === fs.existsSync(fileSimplePathDir) ) {
-        this.command(
+      if (false === fs.existsSync (fileSimplePathDir) ) {
+        this.command (
           packagePath,
           `mkdir -p "${fileSimplePathDir}"`
         );
       }
 
 
-      let fileTranspiledBitsBuf: Uint8Array = fs.readFileSync( buildFilePath );
+      let fileTranspiledBitsBuf: Uint8Array = fs.readFileSync ( buildFilePath );
 
       let findIndexOpts: any = {
         "tokens": [
-            "export class "
+            "export ",
+            "class "
         ],
         "bbTokens": [],
         "firstByte": ( new String("e") ).charAt(0),
@@ -674,7 +679,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
       if (this._typeToConsole === true) {
         console.log (
-          "debug: Jaisocx Workspace Builder buildSimple",
+          "debug: Jaisocx Workspace Builder buildSimple. Line 677.",
           {
             findIndexOpts
           }
@@ -683,7 +688,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
       findIndexOpts.bbTokens = findIndexOpts.tokens.map (
           ( ci_token: string ) => {
-              let locci_bbToken: Uint8Array = this.textEncoder.encode( ci_token );
+              let locci_bbToken: Uint8Array = this.textEncoder.encode ( ci_token );
               return locci_bbToken;
           }
       );
@@ -691,7 +696,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
       if (this._typeToConsole === true) {
         console.log (
-          "debug: Jaisocx Workspace Builder buildSimple",
+          "debug: Jaisocx Workspace Builder buildSimple. Line 694.",
           {
             findIndexOpts
           }
@@ -701,24 +706,20 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
       let tbOfEntries: number[] = ( ( new Array() ) as number[] );
+      let loc_tokensFound: any = ( new Array() );
       let lookupSymbol: number = findIndexOpts.firstByte;
       let fileBytesNumber: number = findIndexOpts.lookupBbuf.length;
       let fileBytesLastIx: number = ( fileBytesNumber - 1 );
       let counter: number = 1;
       let ix: number = 1;
       let decr: number = 2;
-      let MAX_COUNTER: number = 0;
+      let MAX_COUNTER: number = 100;
       let maxCounter: number = ( fileBytesNumber + decr );
       if ( maxCounter > MAX_COUNTER ) {
         maxCounter = MAX_COUNTER;
       }
 
-      if ( counter <= maxCounter ) {
-        return 3;
-      }
-
-
-      let b: number = 1;
+      let b: number|undefined = 1;
       let equals: boolean = true;
       ci_a_marker:   while ( counter < maxCounter ) {
         counter++;
@@ -740,26 +741,77 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         continue ci_a_marker;
       }
 
+      if ( this._typeToConsole === true ) {
+        console.table (
+            tbOfEntries
+        );
+
+        console.log (
+          {
+            "log": "Jaisocx Workspace Builder buildSimple. Line 749."
+          }
+        );
+      }
 
 
-      let tbLastIx: number = ix;
+      let bbufLastFoundIx: number = ix;
+      let tbLength: number = ( tbOfEntries.length );
+      let tbLastIx: number = ( tbLength - 1 );
+      let tbIx: number = 1;
+
       maxCounter = ( tbLastIx + 1 + decr );
       if ( maxCounter > MAX_COUNTER ) {
         maxCounter = MAX_COUNTER;
       }
+
       counter = 1;
       ix = 1;
       b = 1;
       lookupSymbol = 1;
-      let tbIx: number = 1;
 
+      let ci_b_tokenFound: { numberOfBytes: number, tokenFound: boolean } = {
+        numberOfBytes: 0,
+        tokenFound: false
+      };
       let token: number[] = findIndexOpts.bbTokens[0];
-      let offsetOfToken: number = 1;
-      let tokenCounter: number = 1;
-      let tokenIx: number = 1;
-      let tokenLastIx: number = ( token.length - 1 );
-      let bbufIx: number = 1;
-      let bbufOffsetOfToken: number = 1;
+      let strToken: string = "";
+      if ( this._typeToConsole === true ) {
+        strToken = findIndexOpts.tokens[0];
+      }
+      let ci_b_offsetOfToken: number = 1;
+      /* let ci_b_tokenCounter: number = 1;
+      let ci_b_tokenIx: number = 1;
+      let ci_b_tokenLastIx: number = ( token.length - 1 ); */
+      let ci_b_bbufIx: number|undefined = 1;
+      let ci_b_bbufOffsetOfToken: number = 1;
+      let ci_b_bytesNumberForLookup: number = ( token.length - 1 );
+
+
+      if ( this._typeToConsole === true ) {
+       console.log (
+          {
+            "name": "Jaisocx Workspace Builder buildSimple. Line 783",
+            "strtoken": strToken,
+            token,
+            ci_b_tokenFound,
+            tbOfEntries,
+            tbLength,
+            tbLastIx,
+            tbIx,
+            MAX_COUNTER,
+            maxCounter,
+            decr,
+            counter,
+            ix,
+            b,
+            lookupSymbol,
+            ci_b_bbufIx,
+            ci_b_offsetOfToken,
+            ci_b_bbufOffsetOfToken,
+            ci_b_bytesNumberForLookup,
+          }
+        );
+      }
 
       ci_b_marker:   while ( counter < maxCounter ) {
         counter++;
@@ -771,190 +823,365 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         if ( tbIx > tbLastIx ) {
           break ci_b_marker;
         }
-        bbufIx = tbOfEntries[ tbIx ];
+        ci_b_bbufIx = tbOfEntries[ tbIx ] || 0;
+
+        let ci_c_MaxCounter: number = 10;
+        ci_b_offsetOfToken = 1;
+        ci_b_bbufOffsetOfToken = ( ci_b_bbufIx + 1 );
+        if ( ci_b_bytesNumberForLookup > ci_c_MaxCounter ) {
+          ci_b_bytesNumberForLookup = ci_c_MaxCounter;
+        }
+
+        ci_b_tokenFound = this.tokenLookupOffset (
+          token,
+          fileTranspiledBitsBuf,
+          ci_b_offsetOfToken,
+          ci_b_bbufOffsetOfToken,
+          ci_b_bytesNumberForLookup
+        );
+
+        if ( this._typeToConsole === true ) {
+          loc_logging_infos.push (
+            {
+              "name": "Jaisocx Workspace Builder buildSimple. Line 844",
+              "strtoken": strToken,
+              ci_b_tokenFound,
+              tbLastIx,
+              tbIx,
+              maxCounter,
+              counter,
+              ix,
+              b,
+              lookupSymbol,
+              ci_b_bbufIx,
+              ci_b_offsetOfToken,
+              ci_b_bbufOffsetOfToken,
+              ci_b_bytesNumberForLookup,
+            }
+          );
+        }
 
 
 
-        let ci_c_MaxCounter: number = 1;
-        tokenCounter = 1;
-        // ci_c_marker:  while ( tokenCounter < token.length ) {
-        //   tokenCounter++;
-        //   if ( tokenCounter >= maxCounter ) {
-        //     break ci_c_marker;
-        //   }
-        //
-        //   tokenIx = ( tokenCounter - decr );
-        //   if ( tokenIx >= ci_c_MaxCounter ) {
-        //     break ci_c_marker;
-        //   }
-        //
-        //
-        //   continue ci_c_marker;
-        // }
-        //
-        // if ( tokenIx > tbLastIx ) {
-        //   break ci_b_marker;
-        // }
-        //
-        // b = fileTranspiledBitsBuf[ bbufIx ];
-        //
-        // equals = ( b === lookupSymbol );
-        /* if ( equals === true ) {
-          // tbOfEntries.push ( ix );
-        } */
+        if (
+          ( ci_b_tokenFound.tokenFound === true )
+          && ( ci_b_tokenFound.numberOfBytes === ( token.length - 1 ) )
+        ) {
+          loc_tokensFound.push ( ci_b_tokenFound );
+          continue ci_b_marker;
+
+        }
+
+        ci_b_tokenFound.tokenFound = false;
 
         continue ci_b_marker;
       }
 
 
 
+      if ( bbufLastFoundIx < tbIx ) {
+        console.log ( "fewer lookup by entries of the first byte of a token, than have found the entries." );
+      }
 
-      let classExportIndexOf: number = fileTranspiledBitsBuf.findIndex (
-          (
-              inci_tokenByte: number,
-              inci_index: number,
-              // @ts-ignore
-              inci_payload: Uint8Array<ArrayBufferLike>
-          ): boolean => {
-              // @ts-ignore
-              let locci_tokenFirstByte: number = this.firstByte;
-
-              // @ts-ignore
-              let locci_firstTokenEquals: boolean = ( inci_tokenByte === locci_tokenFirstByte );
-
-              if ( locci_firstTokenEquals === false ) {
-                return false;
-              }
-
-
-              // @ts-ignore
-              let locci_tokenBuf: Uint8Array = this.bbTokens[1];
-              let locci_tokenLen: number = locci_tokenBuf.length;
-
-              // @ts-ignore
-              let locci_lookupBuf: Uint8Array = this.lookupBbuf;
-              let locci_lookupSubarray: Uint8Array = locci_lookupBuf.subarray (
-                  ( inci_index + 1 ),
-                  ( inci_index + locci_tokenLen ),
-              );
-
-
-
-              let locci_tokenFound: boolean = locci_tokenBuf.every (
-                  (
-                      inciB_Byte: number,
-                      inciB_index: number
-                  ): boolean => {
-                      let locci_byteEquals: boolean = ( inciB_Byte === locci_lookupSubarray[ inciB_index ] );
-                      return locci_byteEquals;
-                  }
-              );
-
-
-              return locci_tokenFound;
-          },
-          findIndexOpts
+      if ( this._typeToConsole === true ) {
+        loc_logging_infos.push (
+          {
+            "name": "Jaisocx Workspace Builder buildSimple. Line 888",
+            "strtoken": strToken,
+            ci_b_tokenFound,
+            tbLastIx,
+            tbIx,
+            maxCounter,
+            counter,
+            ix,
+            b,
+            lookupSymbol,
+            ci_b_bbufIx,
+            ci_b_offsetOfToken,
+            ci_b_bbufOffsetOfToken,
+            ci_b_bytesNumberForLookup,
+          }
         );
+      }
 
 
 
-        let isFilewriteError: boolean = false;
-        try {
-            fs.writeFileSync (
-                buildSimpleFilePath,
-                ""
-            );
-        } catch ( errFileWrite ) {
-            isFilewriteError = true;
-            console.log( errFileWrite );
+      let classExportIndexOf: number|undefined = 1;
+      if (
+        ( ci_b_tokenFound.tokenFound === true )
+        && ( ci_b_tokenFound.numberOfBytes === ( token.length - 1 ) )
+      ) {
+        classExportIndexOf = ci_b_bbufIx || 0;
+      } else {
+        classExportIndexOf = 0;
+      }
+
+
+
+      if ( this._typeToConsole === true ) {
+        console.table ( loc_logging_infos );
+      }
+      if ( this._typeToConsole === true ) {
+        console.table ( loc_tokensFound );
+      }
+      if ( this._typeToConsole === true ) {
+        console.table ( this._poc_log_infos );
+      }
+
+
+
+      let isFilewriteError: boolean = false;
+
+      try {
+          fs.writeFileSync (
+              buildSimpleFilePath,
+              ""
+          );
+      } catch ( errFileWrite ) {
+          isFilewriteError = true;
+          console.log ( errFileWrite );
+      }
+
+      if ( isFilewriteError === true ) {
+        if (this._typeToConsole === true) {
+          timeStamp = (new Date()).toISOString();
+          console.log (`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( Couldn't write file )] [Path ( ${buildSimpleFilePath} )]`);
         }
 
-        if ( isFilewriteError === true ) {
-          if (this._typeToConsole === true) {
-            timeStamp = (new Date()).toISOString();
-            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( Couldn't write file )] [Path ( ${buildSimpleFilePath} )]`);
-          }
-
-          this._hasException = true;
-          return 1;
-        }
+        this._hasException = true;
+        return 1;
+      }
 
 
 
-        let loc_fileHandle: fs_promises.FileHandle|null = null;
-        const fileAddOpenMode: string = "a";
-        // const fileAddNReadOpenMode: string = "a+";
-        let isFileHandleOpenError: boolean = false;
+      let loc_fileHandle: fs_promises.FileHandle|null = null;
+      const fileAddOpenMode: string = "a";
+      // const fileAddNReadOpenMode: string = "a+";
+      let isFileHandleOpenError: boolean = false;
 
-        try {
-            loc_fileHandle = await fs_promises.open (
-                buildSimpleFilePath,
-                fileAddOpenMode
-            );
-        } catch ( errFileOpen ) {
-            isFileHandleOpenError = true;
-            console.log ( errFileOpen );
-        }
+      try {
+          loc_fileHandle = await fs_promises.open (
+              buildSimpleFilePath,
+              fileAddOpenMode
+          );
+      } catch ( errFileOpen ) {
+          isFileHandleOpenError = true;
+          console.log ( errFileOpen );
+      }
 
-        if ( isFileHandleOpenError === true ) {
-          try {
-            // @ts-ignore
-            await loc_fileHandle.close();
-          } catch (errFileHanldeClose) {
-            console.log(errFileHanldeClose);
-          }
-
-          if (this._typeToConsole === true) {
-            timeStamp = (new Date()).toISOString();
-            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( Couldn't open file for writing )] [Path ( ${buildSimpleFilePath} )]`);
-          }
-
-          this._hasException = true;
-          return 1;
-        }
-
-
-
-        isFilewriteError = false;
+      if ( isFileHandleOpenError === true ) {
         try {
           // @ts-ignore
-          let loc_fwrite: { bytesWritten: number, buffer: Uint8Array<ArrayBufferLike> } = await loc_fileHandle.write(
-            fileTranspiledBitsBuf,
-            0,
-            (fileTranspiledBitsBuf.byteLength - classExportIndexOf - 1),
-            classExportIndexOf
-          );
-
-          if ( this._typeToConsole === true ) {
-            console.log(loc_fwrite);
-          }
-
-        } catch ( errWrite ) {
-            isFilewriteError = true;
-            console.log ( errWrite );
+          await loc_fileHandle.close();
+        } catch (errFileHanldeClose) {
+          console.log (errFileHanldeClose);
         }
 
-        try {
-            // @ts-ignore
-            await loc_fileHandle.close();
-        } catch ( errFileHanldeClose ) {
-            console.log ( errFileHanldeClose );
+        if (this._typeToConsole === true) {
+          timeStamp = (new Date()).toISOString();
+          console.log (`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( Couldn't open file for writing )] [Path ( ${buildSimpleFilePath} )]`);
         }
 
-        if ( isFilewriteError === true ) {
-          if (this._typeToConsole === true) {
-            timeStamp = (new Date()).toISOString();
-            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( couldn't write simple .js file )] [Path ( ${buildSimpleFilePath} )]`);
-          }
+        this._hasException = true;
+        return 1;
+      }
 
-          this._hasException = true;
-          return 1;
+
+
+      isFilewriteError = false;
+      try {
+        // @ts-ignore
+        let loc_fwrite: { bytesWritten: number, buffer: Uint8Array<ArrayBufferLike> } = await loc_fileHandle.write (
+          fileTranspiledBitsBuf,
+          0,
+          ( fileTranspiledBitsBuf.byteLength - classExportIndexOf - 1 ),
+          classExportIndexOf
+        );
+
+        if ( this._typeToConsole === true ) {
+          console.log ({ loc_fwrite } );
         }
+
+      } catch ( errWrite ) {
+          isFilewriteError = true;
+          console.log ( errWrite );
+      }
+
+      try {
+          // @ts-ignore
+          await loc_fileHandle.close();
+      } catch ( errFileHanldeClose ) {
+          console.log ( errFileHanldeClose );
+      }
+
+      if ( isFilewriteError === true ) {
+        if (this._typeToConsole === true) {
+          timeStamp = (new Date()).toISOString();
+          console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${packageJson.name} )] [Errpr ( couldn't write simple .js file )] [Path ( ${buildSimpleFilePath} )]`);
+        }
+
+        this._hasException = true;
+        return 1;
+      }
 
     }
 
 
     return 1;
+  }
+
+
+
+  tokenLookupOffset (
+    in_token: number[],
+    in_bbuf: Uint8Array,
+    in_offset_token: number,
+    in_offset_bbuf: number,
+    in_bytes_number: number
+  ): { numberOfBytes: number, tokenFound: boolean } {
+
+    let loc_arrayToken: number[]       = in_token;
+    let loc_arrayBbuf: Uint8Array      = in_bbuf;
+
+    let loc_offsetToken: number        = in_offset_token;
+    let loc_offsetBbuf: number         = in_offset_bbuf;
+    let loc_bytes_number: number       = in_bytes_number;
+
+
+
+    let ret_val: { numberOfBytes: number, tokenFound: boolean } = {
+      numberOfBytes: 0,
+      tokenFound: false
+    };
+
+    // let loc_logger_infos: any[] = ( new Array() );
+    let equals: boolean                = true;
+
+    let MAX_COUNTER: number            = 10;
+    let loc_decr: number               = 2;
+
+    let loc_lenToken: number           = loc_arrayToken.length;
+    let loc_lenBbuf: number            = loc_arrayBbuf.length;
+
+    let loc_maxCounterToken: number    = ( loc_lenToken + loc_decr );
+    let loc_maxCounterBbuf: number     = ( loc_lenBbuf  + loc_decr );
+
+    let loc_maxIxToken: number         = ( loc_lenToken - 1 );
+    let loc_maxIxBbuf: number          = ( loc_lenBbuf  - 1 );
+
+    let loc_tokenIx: number            = 1;
+    let loc_bbufIx: number             = 1;
+
+    let loc_tokenByte: number|undefined  = 1;
+    let loc_bbufByte: number|undefined   = 1;
+
+
+
+    if ( loc_bytes_number > MAX_COUNTER ) {
+      loc_bytes_number = MAX_COUNTER;
+    }
+    if ( loc_maxCounterToken > MAX_COUNTER ) {
+      loc_maxCounterToken = MAX_COUNTER;
+    }
+    if ( loc_maxCounterBbuf > MAX_COUNTER ) {
+      loc_maxCounterBbuf = MAX_COUNTER;
+    }
+
+    if ( loc_maxCounterToken > ( loc_offsetToken + loc_bytes_number + loc_decr ) ) {
+      loc_maxCounterToken = ( loc_offsetToken + loc_bytes_number + loc_decr );
+    }
+    if ( loc_maxCounterBbuf > ( loc_offsetBbuf + loc_bytes_number + loc_decr ) ) {
+      loc_maxCounterBbuf = ( loc_offsetBbuf + loc_bytes_number + loc_decr );
+    }
+
+
+
+    loc_maxIxToken = ( loc_maxCounterToken - loc_decr );
+    loc_maxIxBbuf  = ( loc_maxCounterBbuf  - loc_decr );
+
+
+
+    let loc_counterToken: number       = 1;
+    let loc_counterBbuf: number        = 1;
+    let loc_counter: number            = 0;
+
+    equals = false;
+    ci_c_marker:  while ( loc_counterToken < loc_maxCounterToken ) {
+
+      loc_counterToken++;
+      loc_counterBbuf++;
+      loc_counter++;
+
+      if ( loc_counterToken >= loc_maxCounterToken ) {
+        break ci_c_marker;
+      }
+      if ( loc_counterBbuf > loc_maxCounterBbuf ) {
+        break ci_c_marker;
+      }
+      if ( loc_counter > loc_bytes_number ) {
+        break ci_c_marker;
+      }
+
+
+
+      if ( this._typeToConsole === true ) {
+        this._poc_log_infos.push (
+          {
+            "name": "Jaisocx Workspace Builder buildSimple. Line 1118",
+            loc_counter,
+            loc_lenToken,
+            loc_tokenIx,
+            loc_tokenByte,
+            loc_lenBbuf,
+            loc_bbufIx,
+            loc_bbufByte,
+            equals,
+            loc_offsetToken,
+            loc_offsetBbuf,
+            loc_bytes_number
+          }
+        );
+      }
+
+
+
+      loc_tokenIx = ( ( loc_counterToken - loc_decr ) + loc_offsetToken );
+      if ( loc_tokenIx > loc_maxIxToken ) {
+        break ci_c_marker;
+      }
+
+      loc_bbufIx = ( ( loc_counterBbuf - loc_decr ) + loc_offsetBbuf );
+      if ( loc_bbufIx > loc_maxIxBbuf ) {
+        break ci_c_marker;
+      }
+
+      loc_tokenByte = loc_arrayToken[ loc_tokenIx ];
+      loc_bbufByte  = loc_arrayBbuf[ loc_bbufIx ];
+
+      equals = ( loc_bbufByte === loc_tokenByte );
+
+      if ( equals === false ) {
+        break ci_c_marker;
+      }
+
+
+
+      loc_offsetToken++;
+      loc_offsetBbuf++;
+
+      continue ci_c_marker;
+    }
+
+    // the token bytes were all equal each every to the bitsbuf
+    if ( equals === true ) {
+      ret_val = {
+        numberOfBytes: loc_counter,
+        tokenFound: true
+      };
+    }
+
+
+    return ret_val;
   }
 
 
