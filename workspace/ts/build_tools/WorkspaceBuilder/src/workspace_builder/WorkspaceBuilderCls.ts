@@ -1040,12 +1040,14 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     in_bytes_number: number
   ): { numberOfBytes: number, tokenFound: boolean } {
 
-    let loc_arrayToken: number[]       = in_token;
-    let loc_arrayBbuf: Uint8Array      = in_bbuf;
+    const MAX_COUNTER: number            = 10;
 
-    let loc_offsetToken: number        = in_offset_token;
-    let loc_offsetBbuf: number         = in_offset_bbuf;
-    let loc_bytes_number: number       = in_bytes_number;
+    let loc_arrayToken: number[]         = in_token;
+    let loc_arrayBbuf: Uint8Array        = in_bbuf;
+
+    let loc_offsetToken: number          = in_offset_token;
+    let loc_offsetBbuf: number           = in_offset_bbuf;
+    let loc_bytes_number: number         = in_bytes_number;
 
 
 
@@ -1054,123 +1056,110 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       tokenFound: false
     };
 
-    // let loc_logger_infos: any[] = ( new Array() );
-    let equals: boolean                = true;
+    let equals: boolean                  = true;
+    const loc_decr: number               = 2;
 
-    let MAX_COUNTER: number            = 10;
-    let loc_decr: number               = 2;
+    if ( loc_bytes_number > MAX_COUNTER ) {
+      loc_bytes_number = MAX_COUNTER;
+    }
 
-    let loc_lenToken: number           = loc_arrayToken.length;
-    let loc_lenBbuf: number            = loc_arrayBbuf.length;
+    let loc_lenToken: number             = loc_arrayToken.length;
+    let loc_lenBbuf: number              = loc_arrayBbuf.length;
 
-    let loc_maxCounterToken: number    = ( loc_lenToken + loc_decr );
-    let loc_maxCounterBbuf: number     = ( loc_lenBbuf  + loc_decr );
+    let loc_maxCounterToken: number      = ( ( loc_lenToken - loc_offsetToken ) + loc_decr );
+    let loc_maxCounterBbuf: number       = ( ( loc_lenBbuf  - loc_offsetBbuf )  + loc_decr );
 
-    let loc_maxIxToken: number         = ( loc_lenToken - 1 );
-    let loc_maxIxBbuf: number          = ( loc_lenBbuf  - 1 );
+    let loc_maxIxToken: number           = ( loc_lenToken - 1 );
+    let loc_maxIxBbuf: number            = ( loc_lenBbuf  - 1 );
 
-    let loc_tokenIx: number            = 1;
-    let loc_bbufIx: number             = 1;
+    let loc_tokenIx: number              = 1;
+    let loc_bbufIx: number               = 1;
 
     let loc_tokenByte: number|undefined  = 1;
     let loc_bbufByte: number|undefined   = 1;
 
 
 
-    if ( loc_bytes_number > MAX_COUNTER ) {
-      loc_bytes_number = MAX_COUNTER;
+    if ( loc_maxCounterToken > ( loc_bytes_number + loc_decr ) ) {
+      loc_maxCounterToken = ( loc_bytes_number + loc_decr );
     }
-    if ( loc_maxCounterToken > MAX_COUNTER ) {
-      loc_maxCounterToken = MAX_COUNTER;
-    }
-    if ( loc_maxCounterBbuf > MAX_COUNTER ) {
-      loc_maxCounterBbuf = MAX_COUNTER;
-    }
-
-    if ( loc_maxCounterToken > ( loc_offsetToken + loc_bytes_number + loc_decr ) ) {
-      loc_maxCounterToken = ( loc_offsetToken + loc_bytes_number + loc_decr );
-    }
-    if ( loc_maxCounterBbuf > ( loc_offsetBbuf + loc_bytes_number + loc_decr ) ) {
-      loc_maxCounterBbuf = ( loc_offsetBbuf + loc_bytes_number + loc_decr );
+    if ( loc_maxCounterBbuf > ( loc_bytes_number + loc_decr ) ) {
+      loc_maxCounterBbuf = ( loc_bytes_number + loc_decr );
     }
 
 
 
-    loc_maxIxToken = ( loc_maxCounterToken - loc_decr );
-    loc_maxIxBbuf  = ( loc_maxCounterBbuf  - loc_decr );
-
-
-
-    let loc_counterToken: number       = 1;
-    let loc_counterBbuf: number        = 1;
-    let loc_counter: number            = 0;
+    let loc_counter: number              = 1;
+    let loc_tokenCounter: number         = 1;
+    let loc_bbufCounter: number          = 1;
 
     equals = false;
-    ci_c_marker:  while ( loc_counterToken < loc_maxCounterToken ) {
+    ci_c_marker:  while ( loc_tokenCounter < loc_maxCounterToken ) {
 
-      loc_counterToken++;
-      loc_counterBbuf++;
       loc_counter++;
 
-      if ( loc_counterToken >= loc_maxCounterToken ) {
+      loc_tokenCounter = loc_counter;
+      loc_bbufCounter  = loc_counter;
+
+      if ( loc_tokenCounter >= loc_maxCounterToken ) {
         break ci_c_marker;
       }
-      if ( loc_counterBbuf > loc_maxCounterBbuf ) {
+      if ( loc_bbufCounter >= loc_maxCounterBbuf ) {
         break ci_c_marker;
       }
-      if ( loc_counter > loc_bytes_number ) {
-        break ci_c_marker;
-      }
-
-
-
-      if ( this._typeToConsole === true ) {
-        this._poc_log_infos.push (
-          {
-            "name": "Jaisocx Workspace Builder buildSimple. Line 1118",
-            loc_counter,
-            loc_lenToken,
-            loc_tokenIx,
-            loc_tokenByte,
-            loc_lenBbuf,
-            loc_bbufIx,
-            loc_bbufByte,
-            equals,
-            loc_offsetToken,
-            loc_offsetBbuf,
-            loc_bytes_number
-          }
-        );
-      }
-
-
-
-      loc_tokenIx = ( ( loc_counterToken - loc_decr ) + loc_offsetToken );
-      if ( loc_tokenIx > loc_maxIxToken ) {
+      if ( loc_counter >= loc_bytes_number ) {
         break ci_c_marker;
       }
 
-      loc_bbufIx = ( ( loc_counterBbuf - loc_decr ) + loc_offsetBbuf );
-      if ( loc_bbufIx > loc_maxIxBbuf ) {
+
+
+      loc_tokenIx = ( loc_offsetToken + ( loc_tokenCounter - loc_decr ) );
+      loc_bbufIx  = ( loc_offsetBbuf  + ( loc_bbufCounter  - loc_decr ) );
+
+      if ( loc_tokenIx >= loc_maxIxToken ) {
         break ci_c_marker;
       }
+      if ( loc_bbufIx >= loc_maxIxBbuf ) {
+        break ci_c_marker;
+      }
+
+
 
       loc_tokenByte = loc_arrayToken[ loc_tokenIx ];
       loc_bbufByte  = loc_arrayBbuf[ loc_bbufIx ];
 
       equals = ( loc_bbufByte === loc_tokenByte );
 
+      if ( this._typeToConsole === true ) {
+        this._poc_log_infos.push (
+          {
+            "name": "Jaisocx Workspace Builder buildSimple. Line 1136",
+            loc_bytes_number,
+            loc_offsetToken,
+            loc_offsetBbuf,
+            loc_counter,
+            loc_lenToken,
+            loc_lenBbuf,
+            loc_tokenCounter,
+            loc_bbufCounter,
+            loc_tokenIx,
+            loc_bbufIx,
+            loc_tokenByte,
+            loc_bbufByte,
+            equals
+          }
+        );
+      }
+
+
       if ( equals === false ) {
         break ci_c_marker;
       }
 
-
-
-      loc_offsetToken++;
-      loc_offsetBbuf++;
-
       continue ci_c_marker;
     }
+    // @finish :ci_c_marker: token_in_bitsbuf_byte_by_byte
+
 
     // the token bytes were all equal each every to the bitsbuf
     if ( equals === true ) {

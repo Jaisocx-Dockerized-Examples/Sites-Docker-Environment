@@ -658,6 +658,7 @@ export class WorkspaceBuilderCls {
         return 1;
     }
     tokenLookupOffset(in_token, in_bbuf, in_offset_token, in_offset_bbuf, in_bytes_number) {
+        const MAX_COUNTER = 10;
         let loc_arrayToken = in_token;
         let loc_arrayBbuf = in_bbuf;
         let loc_offsetToken = in_offset_token;
@@ -667,88 +668,79 @@ export class WorkspaceBuilderCls {
             numberOfBytes: 0,
             tokenFound: false
         };
-        // let loc_logger_infos: any[] = ( new Array() );
         let equals = true;
-        let MAX_COUNTER = 10;
-        let loc_decr = 2;
+        const loc_decr = 2;
+        if (loc_bytes_number > MAX_COUNTER) {
+            loc_bytes_number = MAX_COUNTER;
+        }
         let loc_lenToken = loc_arrayToken.length;
         let loc_lenBbuf = loc_arrayBbuf.length;
-        let loc_maxCounterToken = (loc_lenToken + loc_decr);
-        let loc_maxCounterBbuf = (loc_lenBbuf + loc_decr);
+        let loc_maxCounterToken = ((loc_lenToken - loc_offsetToken) + loc_decr);
+        let loc_maxCounterBbuf = ((loc_lenBbuf - loc_offsetBbuf) + loc_decr);
         let loc_maxIxToken = (loc_lenToken - 1);
         let loc_maxIxBbuf = (loc_lenBbuf - 1);
         let loc_tokenIx = 1;
         let loc_bbufIx = 1;
         let loc_tokenByte = 1;
         let loc_bbufByte = 1;
-        if (loc_bytes_number > MAX_COUNTER) {
-            loc_bytes_number = MAX_COUNTER;
+        if (loc_maxCounterToken > (loc_bytes_number + loc_decr)) {
+            loc_maxCounterToken = (loc_bytes_number + loc_decr);
         }
-        if (loc_maxCounterToken > MAX_COUNTER) {
-            loc_maxCounterToken = MAX_COUNTER;
+        if (loc_maxCounterBbuf > (loc_bytes_number + loc_decr)) {
+            loc_maxCounterBbuf = (loc_bytes_number + loc_decr);
         }
-        if (loc_maxCounterBbuf > MAX_COUNTER) {
-            loc_maxCounterBbuf = MAX_COUNTER;
-        }
-        if (loc_maxCounterToken > (loc_offsetToken + loc_bytes_number + loc_decr)) {
-            loc_maxCounterToken = (loc_offsetToken + loc_bytes_number + loc_decr);
-        }
-        if (loc_maxCounterBbuf > (loc_offsetBbuf + loc_bytes_number + loc_decr)) {
-            loc_maxCounterBbuf = (loc_offsetBbuf + loc_bytes_number + loc_decr);
-        }
-        loc_maxIxToken = (loc_maxCounterToken - loc_decr);
-        loc_maxIxBbuf = (loc_maxCounterBbuf - loc_decr);
-        let loc_counterToken = 1;
-        let loc_counterBbuf = 1;
-        let loc_counter = 0;
+        let loc_counter = 1;
+        let loc_tokenCounter = 1;
+        let loc_bbufCounter = 1;
         equals = false;
-        ci_c_marker: while (loc_counterToken < loc_maxCounterToken) {
-            loc_counterToken++;
-            loc_counterBbuf++;
+        ci_c_marker: while (loc_tokenCounter < loc_maxCounterToken) {
             loc_counter++;
-            if (loc_counterToken >= loc_maxCounterToken) {
+            loc_tokenCounter = loc_counter;
+            loc_bbufCounter = loc_counter;
+            if (loc_tokenCounter >= loc_maxCounterToken) {
                 break ci_c_marker;
             }
-            if (loc_counterBbuf > loc_maxCounterBbuf) {
+            if (loc_bbufCounter >= loc_maxCounterBbuf) {
                 break ci_c_marker;
             }
-            if (loc_counter > loc_bytes_number) {
+            if (loc_counter >= loc_bytes_number) {
                 break ci_c_marker;
             }
-            if (this._typeToConsole === true) {
-                this._poc_log_infos.push({
-                    "name": "Jaisocx Workspace Builder buildSimple. Line 1118",
-                    loc_counter,
-                    loc_lenToken,
-                    loc_tokenIx,
-                    loc_tokenByte,
-                    loc_lenBbuf,
-                    loc_bbufIx,
-                    loc_bbufByte,
-                    equals,
-                    loc_offsetToken,
-                    loc_offsetBbuf,
-                    loc_bytes_number
-                });
-            }
-            loc_tokenIx = ((loc_counterToken - loc_decr) + loc_offsetToken);
-            if (loc_tokenIx > loc_maxIxToken) {
+            loc_tokenIx = (loc_offsetToken + (loc_tokenCounter - loc_decr));
+            loc_bbufIx = (loc_offsetBbuf + (loc_bbufCounter - loc_decr));
+            if (loc_tokenIx >= loc_maxIxToken) {
                 break ci_c_marker;
             }
-            loc_bbufIx = ((loc_counterBbuf - loc_decr) + loc_offsetBbuf);
-            if (loc_bbufIx > loc_maxIxBbuf) {
+            if (loc_bbufIx >= loc_maxIxBbuf) {
                 break ci_c_marker;
             }
             loc_tokenByte = loc_arrayToken[loc_tokenIx];
             loc_bbufByte = loc_arrayBbuf[loc_bbufIx];
             equals = (loc_bbufByte === loc_tokenByte);
+            if (this._typeToConsole === true) {
+                this._poc_log_infos.push({
+                    "name": "Jaisocx Workspace Builder buildSimple. Line 1136",
+                    loc_bytes_number,
+                    loc_offsetToken,
+                    loc_offsetBbuf,
+                    loc_counter,
+                    loc_lenToken,
+                    loc_lenBbuf,
+                    loc_tokenCounter,
+                    loc_bbufCounter,
+                    loc_tokenIx,
+                    loc_bbufIx,
+                    loc_tokenByte,
+                    loc_bbufByte,
+                    equals
+                });
+            }
             if (equals === false) {
                 break ci_c_marker;
             }
-            loc_offsetToken++;
-            loc_offsetBbuf++;
             continue ci_c_marker;
         }
+        // @finish :ci_c_marker: token_in_bitsbuf_byte_by_byte
         // the token bytes were all equal each every to the bitsbuf
         if (equals === true) {
             ret_val = {
