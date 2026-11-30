@@ -18,7 +18,7 @@ export declare class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     buildSimpleCatalogName: any;
     _typeToConsole: boolean;
     _hasException: boolean;
-    _poc_log_infos: any[];
+    _poc_log_infos: any;
     constructor();
     getIsLocalDevelopment(): number;
     setIsLocalDevelopment(isLocalDevelopment: number): WorkspaceBuilderInterface;

@@ -290,7 +290,7 @@
       "path": "libraries/base_packs/fs/FileWriter",
       "name": "file-writer",
       "update-published": "Mon Jun 02 22:02:01 GMT 2025",
-      "build": false,
+      "build": true,
       "build-simple-enable": false,
       "dependencies": [
         {
@@ -326,12 +326,16 @@
       "path": "libraries/base_packs/datasets/CdnDatasetsBase",
       "name": "cdn-datasets-base",
       "update-published": "Mon Jun 02 22:02:01 GMT 2025",
-      "build": false,
+      "build": true,
       "build-simple-enable": true,
       "dependencies": [
         {
           "name": "@jaisocx/jpath",
           "path": "libraries/base_packs/data_workarounds/JPath"
+        },
+        {
+          "name": "@jaisocx/file-writer",
+          "path": "libraries/base_packs/fs/FileWriter"
         }
       ],
       "build-files": [
@@ -357,7 +361,7 @@
       "path": "libraries/base_packs/text/converters/CharcodeConverter",
       "name": "charcode-converter",
       "update-published": "Mon Jun 02 22:02:01 GMT 2025",
-      "build": false,
+      "build": true,
       "build-simple-enable": true,
       "dependencies": [
         {
