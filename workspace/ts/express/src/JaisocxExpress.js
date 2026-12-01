@@ -75,7 +75,7 @@ const jaisocxExpressOpts = {
      "url": "/cdn_sites/",
      "art": "file",
      "content_type": "image/svg+xml; charset=utf8",
-     "data": "/cdn_sites/images/Logos_of_Jaisocx/Logo_left/cropped_logo_left/logo_Jaisocx_2_title_on_the_right_side.png"
+     "data": "/cdn_sites/index.html"
     },
     "html_funny_humour": {
      "url": "/html_funny_humour",
@@ -360,13 +360,17 @@ class JaisocxExpressRequestException {
 
 
   // @overrides
-  handleFileNotFound ( req, resp ) {
+  handleFileNotFound ( req, resp, payload ) {
+    // console.log( payload );
+
     this.handleServerError ( req, resp, 'file_not_found' );
   }
 
   // @overrides
-  handleUrlUnsupported ( req, resp ) {
-    this.handleFileNotFound ( req, resp );
+  handleUrlUnsupported ( req, resp, payload ) {
+    // console.log( payload );
+
+    this.handleFileNotFound ( req, resp, payload );
   }
 
 }
@@ -561,7 +565,7 @@ class JaisocxExpressMiddleware {
       logs.loc_urlLength = loc_urlLength;
 
     let ar_filteredLookupPaths = ar_keysLookupPaths
-      .filter( ( ci_lookupUrl ) => ( loc_urlLength >= ci_lookupUrl.length ) );
+      .filter( ( ci_lookupUrl ) => ( loc_urlLength > ci_lookupUrl.length ) );
 
       logs.ar_filteredLookupPaths = ar_filteredLookupPaths;
 
@@ -644,7 +648,7 @@ class JaisocxExpressMiddleware {
       let loc_filenameExtension = this.#expressCommons.getFilenameExtension( loc_relativeUrl );
 
       if ( loc_filenameExtension.length === 0 ) {
-        this.#expressRequestException.handleUrlUnsupported ( req, resp );
+        this.#expressRequestException.handleUrlUnsupported ( req, resp, logs );
 
       } else {
 
@@ -655,7 +659,7 @@ class JaisocxExpressMiddleware {
           logs.loc_filePath = loc_filePath;
 
         if ( ! this.#fs.existsSync( loc_filePath ) ) {
-          this.#expressRequestException.handleFileNotFound ( req, resp );
+          this.#expressRequestException.handleFileNotFound ( req, resp, logs );
 
         } else {
 
@@ -1003,12 +1007,21 @@ class JaisocxExpressController {
             ci_url,
             (req, resp) => {
 
-              this.#expressResponse.readAndSendFileAsIs (
-                req,
-                resp,
-                filePath,
-                contentType
-              );
+              if ( contentType.startsWith( "text/" ) ) {
+                this.#expressResponse.readAndSendFileCompressed (
+                  req,
+                  resp,
+                  filePath,
+                  contentType
+                );
+              } else {
+                this.#expressResponse.readAndSendFileAsIs (
+                  req,
+                  resp,
+                  filePath,
+                  contentType
+                );
+              }
 
             }
           );
@@ -1468,7 +1481,7 @@ https
     app
   ).listen( jaisocxExpressOpts.https_port, () => {
 
-    console.log(`Jaisocx Express started at https://local.basetasks.site:${jaisocxExpressOpts.https_port}`);
+    console.log(`Jaisocx Express started at https://express.basetasks.site:${jaisocxExpressOpts.https_port}`);
 
   }
 );
