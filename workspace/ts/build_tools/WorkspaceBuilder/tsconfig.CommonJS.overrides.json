@@ -1,26 +1,26 @@
 {
-  "extends": "../../tsconfig.CommonJS.json",
+  "extends": "/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.CommonJS.json",
   "compilerOptions": {
     "paths": {
-      "node_modules": ["../../node_modules"],
-      "tsconfig.json": ["../../tsconfig.CommonJS.json"]
+      "node_modules": ["../../node_modules/", "./node_modules/"],
+      "tsconfig.json": ["/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.CommonJS.json"]
     },
-    "rootDir": "/opt/jaisocx/sites_docker_environment/workspace/ts/build_tools/ProjectBuilder/src/",
-    "declarationDir": "/opt/jaisocx/sites_docker_environment/workspace/ts/build_tools/ProjectBuilder/",
-    "outDir": "/opt/jaisocx/sites_docker_environment/workspace/ts/build_tools/ProjectBuilder/transpiled/CommonJS/",
+    "rootDir": "./src/",
+    "declarationDir": "transpiled/CommonJS/",
+    "outDir": "transpiled/CommonJS/",
     "types": [ "/opt/jaisocx/sites_docker_environment/workspace/ts/node_modules/@types/node/" ]
   },
   "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "src/*.ts",
-    "src/*.tsx",
-    "typings/**/*.d.ts"
+    "*.ts",
+    "**/*.ts"
   ],
   "exclude": [
     "cloned_repos",
     "node_modules",
     "transpiled",
+    "example_root_files",
+    "*.json",
+    "**/*.json",
     "**/*.spec.ts",
     "**/*.test.ts",
     "**/*.md"

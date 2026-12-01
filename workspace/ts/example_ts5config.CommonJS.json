@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "es2017",
+    "module": "commonjs",
+    "lib": [ "es2023", "DOM" ],
+    "types": [ "/opt/jaisocx/sites_docker_environment/workspace/ts/node_modules/@types/node/" ],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": true,
+    "checkJs": false,
+    "outDir": "./transpiled/CommonJS",
+    "declaration": true,
+    "declarationMap": true,
+    "declarationDir": "./",
+    "emitDeclarationOnly": false,
+    "sourceMap": true,
+    "jsx": "react",
+    "skipDefaultLibCheck": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
+  "include": [
+    "src/*.ts",
+    "src/*.tsx",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "typings/**/*.d.ts"
+  ],
+  "exclude": [
+    "cloned_repos",
+    "express",
+    "build_tools",
+    "transpiled",
+    "node_modules",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/*.md"
+  ]
+}

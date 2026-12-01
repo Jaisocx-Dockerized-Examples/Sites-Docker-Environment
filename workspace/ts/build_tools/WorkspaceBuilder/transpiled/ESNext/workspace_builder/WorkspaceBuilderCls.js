@@ -160,6 +160,7 @@ export class WorkspaceBuilderCls {
     }
     // @throws exception
     build(dataJson) {
+        this._typeToConsole = dataJson["type_to_console"];
         if (this._hasException === true) {
             if (this._typeToConsole === true) {
                 let timeStamp = (new Date()).toISOString();
@@ -212,7 +213,9 @@ export class WorkspaceBuilderCls {
             timeStamp = (new Date()).toISOString();
             console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( Install package.json deps in node_modules... )]`);
         }
-        this.installPackageJsonDeps(packageJson, packagePath);
+        if (dataJson["link_libs"] === true) {
+            this.installPackageJsonDeps(packageJson, packagePath);
+        }
         let cssImporterConf = packageJson["css-importer"];
         let withCssImporter = ((cssImporterConf !== undefined) && (cssImporterConf.build === true));
         let justWithCssImporter = ((packageJson.build === false) && (withCssImporter === true));
@@ -241,32 +244,35 @@ export class WorkspaceBuilderCls {
           );
     
         } */
-        if (this._typeToConsole === true) {
-            timeStamp = (new Date()).toISOString();
-            console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( ESNext Transpiling TypeScript code... )] [Path ( ${packagePath} )]`);
-        }
-        // transpile modern node version compatible
-        const tsconfigESNextName = "tsconfig.ESNext.json";
-        const tsconfigESNextPath = `${this.absolutePathToProjectRoot}/${tsconfigESNextName}`;
-        this.transpileTypescriptSourcesWithPath(packagePath, tsconfigESNextPath, dataJson["locale"]);
-        /*  timeStamp = (new Date()).toISOString();
-         console.log(`Jaisocx Project Builder [${timeStamp}] [Package (${dataJson["npm-registry-name"]}/${packageJson.name})] [Action (CommonjS Transpiling TypeScript code)] [Path (${packagePath})]`);
-     
-         // transpile legacy node versions compatible
-         const tsconfigCommonJSName: any = "tsconfig.CommonJS.json";
-         const tsconfigCommonJSPath: any = `${this.absolutePathToProjectRoot}/${tsconfigCommonJSName}`;
-         this.transpileTypescriptSourcesWithPath(
-           packagePath,
-           tsconfigCommonJSPath,
-           dataJson["locale"]
-         ); */
-        // link this package for usage in local development in other .ts files
-        if (this.getIsLocalDevelopment()) {
+        if (dataJson["esnext"] === true) {
             if (this._typeToConsole === true) {
                 timeStamp = (new Date()).toISOString();
-                console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Actions start ( npm link package ${packageJson.name} for local imports... )]`);
+                console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( ESNext Transpiling TypeScript code... )] [Path ( ${packagePath} )]`);
             }
-            this.command(packagePath, "npm link");
+            // transpile modern node version compatible
+            const tsconfigESNextName = "tsconfig.ESNext.json";
+            const tsconfigESNextPath = `${this.absolutePathToProjectRoot}/${tsconfigESNextName}`;
+            this.transpileTypescriptSourcesWithPath(packagePath, tsconfigESNextPath, dataJson["locale"]);
+        }
+        if (dataJson["commonjs"] === true) {
+            if (this._typeToConsole === true) {
+                timeStamp = (new Date()).toISOString();
+                console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( CommonJS Transpiling TypeScript code... )] [Path ( ${packagePath} )]`);
+            }
+            // transpile modern node version compatible
+            const tsconfigCommonJSName = "tsconfig.CommonJS.json";
+            const tsconfigCommonJSPath = `${this.absolutePathToProjectRoot}/${tsconfigCommonJSName}`;
+            this.transpileTypescriptSourcesWithPath(packagePath, tsconfigCommonJSPath, dataJson["locale"]);
+        }
+        // link this package for usage in local development in other .ts files
+        if (this.getIsLocalDevelopment()) {
+            if (dataJson["link_libs"] === true) {
+                if (this._typeToConsole === true) {
+                    timeStamp = (new Date()).toISOString();
+                    console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Actions start ( npm link package ${packageJson.name} for local imports... )]`);
+                }
+                this.command(packagePath, "npm link");
+            }
         }
         // building simple .js files to use in example.hml via <script src="...js"
         if (packageJson["build-simple-enable"] === true) {

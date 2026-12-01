@@ -1,7 +1,10 @@
 {
   "npm-registry-name": "@jaisocx",
+  "esnext": true,
+  "commonjs": false,
+  "type_to_console": false,
+  "link_libs": false,
   "locale": "DE_CH",
-  "prettify-typescript": false,
   "packages": [
     {
       "path": "libraries/sites_tools/css_tools/css_clean_start/clean_start",
