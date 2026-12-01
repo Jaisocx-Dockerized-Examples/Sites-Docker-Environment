@@ -8,6 +8,7 @@ import { TextDecoder, TextEncoder } from "node:util";
 
 import { CssImporter } from "@jaisocx/css-importer";
 import { WBPackageJsonDep } from "./workspace_builder_types/WBPackageJsonDep.ts";
+import { TokenLookupRet } from "./workspace_builder_types/TokenLookupRet.ts";
 import { WorkspaceBuilderInterface } from "./workspace_builder_interfaces/WorkspaceBuilderInterface.ts";
 
 
@@ -752,8 +753,8 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
       let locci_a_fileSize_FileReadLookup: number = loc_findIndexOpts.lookupBbuf.length;
       let locci_a_lastIx_FileReadLookup: number = ( locci_a_fileSize_FileReadLookup - CONST_H_CODE_BASE );
-      // let locci_a_lastIxFound_FileReadLookup: number = 1;
-      // let locci_a_lastIxCompared_FileReadLookup: number = 1;
+      let locci_a_lastIxFound_FileReadLookup: number = 1;
+      let locci_a_lastIxCompared_FileReadLookup: number = 1;
 
       let locci_a_counter_FileReadLookup: number = 1;
       let locci_a_ix_FileReadLookup: number = 1;
@@ -793,7 +794,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
           break ci_a_marker;
         }
         // @line-optional
-        // locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
+        locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
 
 
         locci_a_byte_FileReadLookup = fileTranspiledBitsBuf[ locci_a_ix_FileReadLookup ];
@@ -801,11 +802,11 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         if ( locci_a_equals_TokenByteToFileByte === true ) {
           loc_arrayOfTokenEntries[ locci_a_ix_foundByteOfToken ] = ( locci_a_ix_FileReadLookup );
           locci_a_ix_foundByteOfToken++;
-          // locci_a_lastIxFound_FileReadLookup = locci_a_ix_FileReadLookup;
+          locci_a_lastIxFound_FileReadLookup = locci_a_ix_FileReadLookup;
         }
 
         if ( this._typeToConsole === true ) {
-          /* this._poc_log_infos[ "ci_a_marker_logs" ][ locci_a_ix_FileReadLookup ] = (
+          this._poc_log_infos[ "ci_a_marker_logs" ][ locci_a_ix_FileReadLookup ] = (
             {
               "name": "ci_a_marker",
               "line": "Line 810",
@@ -819,7 +820,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
               "b": locci_a_byte_FileReadLookup,
               "eq": locci_a_equals_TokenByteToFileByte
             }
-          ); */
+          );
         }
         // @finish if type to console.
 
@@ -885,16 +886,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       /* if ( this._typeToConsole === true ) {
         locci_b_strToken = loc_findIndexOpts.tokens[0];
       } */
-      let locci_b_oTokenFound: {
-        numberOfBytes: number,
-        tokenFound: boolean,
-        tokenOffset: number,
-        tokenLength: number,
-        offsetBbufTokenStart: number,
-        offsetBbufTokenFinish: number,
-        bbufOffset: number,
-        bbufLength: number
-      } = {
+      let locci_b_oTokenFound: TokenLookupRet = {
         numberOfBytes: 0,
         tokenFound: false,
         tokenOffset: 1,
@@ -903,7 +895,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         offsetBbufTokenFinish: 0,
         bbufOffset: 1,
         bbufLength: fileTranspiledBitsBuf.length
-      };
+      } as TokenLookupRet;
 
       // let locci_b_offsetOfToken: number = 1;
       let locci_b_bbufOffsetOfToken: number = 1;
@@ -916,16 +908,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       if ( this._typeToConsole === true ) {
         locci_t_strToken = loc_findIndexOpts.tokens[0];
       }
-      let locci_t_oTokenFound: {
-        numberOfBytes: number,
-        tokenFound: boolean,
-        tokenOffset: number,
-        tokenLength: number,
-        offsetBbufTokenStart: number,
-        offsetBbufTokenFinish: number,
-        bbufOffset: number,
-        bbufLength: number
-      } = {
+      let locci_t_oTokenFound: TokenLookupRet = {
         numberOfBytes: 0,
         tokenFound: false,
         tokenOffset: 1,
@@ -934,7 +917,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         offsetBbufTokenFinish: 0,
         bbufOffset: 1,
         bbufLength: fileTranspiledBitsBuf.length
-      };
+      } as TokenLookupRet;
 
       let locci_t_offsetOfToken: number = 1;
       let locci_t_bbufOffsetOfToken: number = 1;
@@ -981,7 +964,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         let locci_token_untilLastCounter: number = ( loc_findIndexOpts.bbTokens.length + CONST_CI_COUNTER_CODE_BASE );
         let locci_token_maxCounter: number = ( locci_token_untilLastCounter - CONST_CI_MOREOREQUAL_FINETUNER );
         let locci_t_Token: number[] = ( ( new Array() ) as number[] );
-        let locci_t_arrayOTokensFound: any[] = locm_oTokensFoundInFile[ buildFileName ];
+        let locci_t_arrayOTokensFound: TokenLookupRet[] = locm_oTokensFoundInFile[ buildFileName ];
         let locci_t_isFound_Token: boolean = true;
         locci_t_oTokenFound = {
           numberOfBytes: 0,
@@ -992,7 +975,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
           offsetBbufTokenFinish: 0,
           bbufOffset: 1,
           bbufLength: fileTranspiledBitsBuf.length
-        };
+        } as TokenLookupRet;
 
         locci_b_Token = loc_findIndexOpts.bbTokens[ 0 ];
         locci_t_Token = locci_b_Token;
@@ -1032,7 +1015,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
             offsetBbufTokenFinish: 0,
             bbufOffset: locci_t_bbufOffsetOfToken,
             bbufLength: fileTranspiledBitsBuf.length
-          };
+          } as TokenLookupRet;
           locci_t_isFound_Token = false;
 
           locci_t_oTokenFound = this.tokenLookupOffset (
@@ -1083,7 +1066,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
           // @finish if type to console.
 
 
-          locci_t_arrayOTokensFound[ locci_token_ix ] = {...locci_t_oTokenFound};
+          locci_t_arrayOTokensFound[ locci_token_ix ] = {...locci_t_oTokenFound} as TokenLookupRet;
 
           if ( locci_t_isFound_Token === true ) {
             continue ci_token;
@@ -1138,16 +1121,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         console.table ( this._poc_log_infos[ "ci_b_marker_logs" ] );
         console.table ( this._poc_log_infos[ "ci_c_marker_logs" ] );
         console.table ( this._poc_log_infos[ "ci_t_marker_logs" ] );
-
       }
-
-      /* if ( this._typeToConsole === true ) {
-        locm_oTokensFoundInFile[ buildFileName ].foreach (
-          ( objs: any[] ) => {
-            console.table ( objs );
-          }
-        );
-      } */
       // @finish if type to console.
       // @finish relevant ci_b_marker block.
       // =================
@@ -1155,18 +1129,12 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
       let classExportIndexOf: number = 1;
-      // let loc_tokenExportOffset_FileRead: number = 1;
       let loc_tokenClassOffset_FileRead: number  = 1;
-      // let loc_byte_ofTokenOffset_FileRead: number = fileTranspiledBitsBuf[ loc_tokenExportOffset_FileRead ];
-
-      // let loc_tokenExport: Uint8Array = loc_findIndexOpts.bbTokens[ 0 ];
-      // let loc_tokenExportLen: number  = loc_tokenExport.length;
-      // let loc_indexof_keywordEexportClass: number = ( loc_tokenExportOffset_FileRead );
       let loc_indexof_keywordClass: number = loc_tokenClassOffset_FileRead;
       let loc_offsetStartFwrite: number = ( loc_indexof_keywordClass );
 
       if ( locci_b_isFound_Token === true ) {
-        loc_tokenClassOffset_FileRead =  locm_oTokensFoundInFile[ buildFileName ][ 1 ][ "offsetBbufTokenStart" ];
+        loc_tokenClassOffset_FileRead =  locm_oTokensFoundInFile[ buildFileName ][ 1 ].offsetBbufTokenStart;
         loc_indexof_keywordClass = loc_tokenClassOffset_FileRead;
         loc_offsetStartFwrite = loc_indexof_keywordClass;
       } else {
@@ -1283,16 +1251,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     in_offset_bbuf: number,
     in_bytes_number: number,
     log_ci_b_ix: number
-  ): {
-    numberOfBytes: number,
-    tokenFound: boolean,
-    tokenOffset: number,
-    tokenLength: number,
-    offsetBbufTokenStart: number,
-    offsetBbufTokenFinish: number,
-    bbufOffset: number,
-    bbufLength: number
-  } {
+  ): TokenLookupRet {
 
     /**
      * @const   max number of bytes ( 10 ten ) ( MAX_COUNTER_c_TOKEN_LEN_EACH_BYTE_COMPARE ),
@@ -1324,16 +1283,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
 
-    let locm_c_ret_val: {
-      numberOfBytes: number,
-      tokenFound: boolean,
-      tokenOffset: number,
-      tokenLength: number,
-      offsetBbufTokenStart: number,
-      offsetBbufTokenFinish: number,
-      bbufOffset: number,
-      bbufLength: number
-    } = {
+    let locm_c_ret_val: TokenLookupRet = {
       numberOfBytes: 0,
       tokenFound: false,
       tokenOffset: locm_c_offsetToken,
@@ -1342,7 +1292,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       offsetBbufTokenFinish: 0,
       bbufOffset: locm_c_offsetBbuf,
       bbufLength: locm_c_arrayBbuf.length
-    };
+    } as TokenLookupRet;
 
     let locci_c_equals: boolean              = true;
 
@@ -1478,11 +1428,11 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       tokenFound: locci_c_equals,
       tokenOffset: locm_c_offsetToken,
       tokenLength: locm_c_arrayToken.length,
-      offsetBbufTokenStart: ( locci_c_lastIxEquals_BbufChar - locm_c_bytes_number - locm_c_offsetToken ),
+      offsetBbufTokenStart: ( ( locci_c_lastIxEquals_BbufChar + CONST_H_CODE_BASE ) - locm_c_bytes_number - locm_c_offsetToken ),
       offsetBbufTokenFinish: ( locci_c_lastIxEquals_BbufChar ),
       bbufOffset: locm_c_offsetBbuf,
       bbufLength: locm_c_arrayBbuf.length
-    };
+    } as TokenLookupRet;
 
     return locm_c_ret_val;
   }
