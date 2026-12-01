@@ -13,7 +13,7 @@
 
 
 
-  🗓   🌾  Autumn 2026   📙  [News](./workspace/readme/readme_ts/ts_env_news.md)   `upgrade. TypeScript 7`   |  🗓  Year Anno Domini (AD) 2026 Nov 12 02:16:42.200_000 GMT_24h
+  🗓   🌾  Autumn 2026   📙  [News](./workspace/readme/readme_ts/ts_env_news.md)   `upgrade. TypeScript 7`   |  🗓  Year Anno Domini (AD) 2026 Nov 30 09:10:30.200_000 GMT_24h
 
 
   🗓   🌾  Autumn 2026   📙  [News](./workspace/readme/readme_ts/ts_env_news.md)  ✨  `e-book multiple updates, new soft  JaisocxExpress`   |  🗓  Year Anno Domini (AD) 2026 Nov 12 02:16:42.200_000 GMT_24h  
