@@ -64,7 +64,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     this.buildEsmCatalogName = "";
     this.buildSimpleCatalogName = "";
 
-    this._typeToConsole = true;
+    this._typeToConsole = false;
     this._hasException = false;
     this._poc_log_infos = ( new Array() );
   }
@@ -606,13 +606,13 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     * for the later smaller number ( MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE ) of subcalls to the method,
     * comparing every byte of the token until sure the token was found.
     */
-    const MAX_COUNTER_a_FILE_READ: number = 120;
+    const MAX_COUNTER_a_FILE_READ: number = 600;
 
     /**
     * @const   max number of subcalls ( 3 three ) ( MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE ) to the method,
     * comparing every byte of the token until sure the token was found.
     */
-    const MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE: number = 20;
+    const MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE: number = 30;
 
     /**
     * @const   max number of bytes ( 10 ten ) ( MAX_COUNTER_c_TOKEN_LEN_EACH_BYTE_COMPARE ),
@@ -752,8 +752,8 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
       let locci_a_fileSize_FileReadLookup: number = loc_findIndexOpts.lookupBbuf.length;
       let locci_a_lastIx_FileReadLookup: number = ( locci_a_fileSize_FileReadLookup - CONST_H_CODE_BASE );
-      let locci_a_lastIxFound_FileReadLookup: number = 1;
-      let locci_a_lastIxCompared_FileReadLookup: number = 1;
+      // let locci_a_lastIxFound_FileReadLookup: number = 1;
+      // let locci_a_lastIxCompared_FileReadLookup: number = 1;
 
       let locci_a_counter_FileReadLookup: number = 1;
       let locci_a_ix_FileReadLookup: number = 1;
@@ -793,7 +793,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
           break ci_a_marker;
         }
         // @line-optional
-        locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
+        // locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
 
 
         locci_a_byte_FileReadLookup = fileTranspiledBitsBuf[ locci_a_ix_FileReadLookup ];
@@ -801,7 +801,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         if ( locci_a_equals_TokenByteToFileByte === true ) {
           loc_arrayOfTokenEntries[ locci_a_ix_foundByteOfToken ] = ( locci_a_ix_FileReadLookup );
           locci_a_ix_foundByteOfToken++;
-          locci_a_lastIxFound_FileReadLookup = locci_a_ix_FileReadLookup;
+          // locci_a_lastIxFound_FileReadLookup = locci_a_ix_FileReadLookup;
         }
 
         if ( this._typeToConsole === true ) {
@@ -826,7 +826,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
         continue ci_a_marker;
       }
-      locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
+      // locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
       // @finish ci_a_marker. Lookup in Bitsbuffer the Token's first byte.  The first token's first byte.
 
 
@@ -881,10 +881,10 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
       let locci_b_Token: number[] =  loc_findIndexOpts.bbTokens[0];
-      let locci_b_strToken: string = "";
-      if ( this._typeToConsole === true ) {
+      // let locci_b_strToken: string = "";
+      /* if ( this._typeToConsole === true ) {
         locci_b_strToken = loc_findIndexOpts.tokens[0];
-      }
+      } */
       let locci_b_oTokenFound: {
         numberOfBytes: number,
         tokenFound: boolean,
@@ -905,7 +905,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
         bbufLength: fileTranspiledBitsBuf.length
       };
 
-      let locci_b_offsetOfToken: number = 1;
+      // let locci_b_offsetOfToken: number = 1;
       let locci_b_bbufOffsetOfToken: number = 1;
       let locci_b_bytesNumberForLookup: number = ( locci_b_Token.length - 1 );
 
@@ -968,7 +968,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
 
-        locci_b_offsetOfToken = 1;
+        // locci_b_offsetOfToken = 1;
         locci_b_bbufOffsetOfToken = ( locci_b_ix_FileReadLookup + 1 );
         if ( locci_b_bytesNumberForLookup > MAX_COUNTER_c_TOKEN_LEN_EACH_BYTE_COMPARE ) {
           locci_b_bytesNumberForLookup = MAX_COUNTER_c_TOKEN_LEN_EACH_BYTE_COMPARE;
@@ -1155,12 +1155,12 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
 
 
       let classExportIndexOf: number = 1;
-      let loc_tokenExportOffset_FileRead: number = 1;
+      // let loc_tokenExportOffset_FileRead: number = 1;
       let loc_tokenClassOffset_FileRead: number  = 1;
       // let loc_byte_ofTokenOffset_FileRead: number = fileTranspiledBitsBuf[ loc_tokenExportOffset_FileRead ];
 
-      let loc_tokenExport: Uint8Array = loc_findIndexOpts.bbTokens[ 0 ];
-      let loc_tokenExportLen: number  = loc_tokenExport.length;
+      // let loc_tokenExport: Uint8Array = loc_findIndexOpts.bbTokens[ 0 ];
+      // let loc_tokenExportLen: number  = loc_tokenExport.length;
       // let loc_indexof_keywordEexportClass: number = ( loc_tokenExportOffset_FileRead );
       let loc_indexof_keywordClass: number = loc_tokenClassOffset_FileRead;
       let loc_offsetStartFwrite: number = ( loc_indexof_keywordClass );
@@ -1393,7 +1393,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     let locci_c_tokenCounter: number             = 1;
     let locci_c_bbufCounter: number              = 1;
     let locci_c_lastIxEquals_Counter: number     = 1;
-    let locci_c_lastIxEquals_TokenChar: number   = 1;
+    // let locci_c_lastIxEquals_TokenChar: number   = 1;
     let locci_c_lastIxEquals_BbufChar: number    = 1;
 
     locci_c_equals = false;
@@ -1434,7 +1434,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       locci_c_equals = ( locci_c_tokenByte === locci_c_bbufByte );
 
       locci_c_lastIxEquals_Counter   = locci_c_counter;
-      locci_c_lastIxEquals_TokenChar = locci_c_tokenIx;
+      // locci_c_lastIxEquals_TokenChar = locci_c_tokenIx;
       locci_c_lastIxEquals_BbufChar  = locci_c_bbufIx;
 
 

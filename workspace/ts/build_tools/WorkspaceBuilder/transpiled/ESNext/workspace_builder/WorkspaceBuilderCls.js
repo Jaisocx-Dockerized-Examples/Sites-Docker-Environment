@@ -39,7 +39,7 @@ export class WorkspaceBuilderCls {
         this.buildCjsCatalogName = "";
         this.buildEsmCatalogName = "";
         this.buildSimpleCatalogName = "";
-        this._typeToConsole = true;
+        this._typeToConsole = false;
         this._hasException = false;
         this._poc_log_infos = (new Array());
     }
@@ -356,12 +356,12 @@ export class WorkspaceBuilderCls {
         * for the later smaller number ( MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE ) of subcalls to the method,
         * comparing every byte of the token until sure the token was found.
         */
-        const MAX_COUNTER_a_FILE_READ = 120;
+        const MAX_COUNTER_a_FILE_READ = 600;
         /**
         * @const   max number of subcalls ( 3 three ) ( MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE ) to the method,
         * comparing every byte of the token until sure the token was found.
         */
-        const MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE = 20;
+        const MAX_COUNTER_b_NUMBER_ENTRIES_OF_TOKEN_COMPARE = 30;
         /**
         * @const   max number of bytes ( 10 ten ) ( MAX_COUNTER_c_TOKEN_LEN_EACH_BYTE_COMPARE ),
         * comparing every byte of the token until sure the token was found.
@@ -453,8 +453,8 @@ export class WorkspaceBuilderCls {
             let locci_a_equals_TokenByteToFileByte = true;
             let locci_a_fileSize_FileReadLookup = loc_findIndexOpts.lookupBbuf.length;
             let locci_a_lastIx_FileReadLookup = (locci_a_fileSize_FileReadLookup - CONST_H_CODE_BASE);
-            let locci_a_lastIxFound_FileReadLookup = 1;
-            let locci_a_lastIxCompared_FileReadLookup = 1;
+            // let locci_a_lastIxFound_FileReadLookup: number = 1;
+            // let locci_a_lastIxCompared_FileReadLookup: number = 1;
             let locci_a_counter_FileReadLookup = 1;
             let locci_a_ix_FileReadLookup = 1;
             let locci_a_ix_foundByteOfToken = 1;
@@ -486,13 +486,13 @@ export class WorkspaceBuilderCls {
                     break ci_a_marker;
                 }
                 // @line-optional
-                locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
+                // locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
                 locci_a_byte_FileReadLookup = fileTranspiledBitsBuf[locci_a_ix_FileReadLookup];
                 locci_a_equals_TokenByteToFileByte = (locci_a_byte_TokenFirstByte === locci_a_byte_FileReadLookup);
                 if (locci_a_equals_TokenByteToFileByte === true) {
                     loc_arrayOfTokenEntries[locci_a_ix_foundByteOfToken] = (locci_a_ix_FileReadLookup);
                     locci_a_ix_foundByteOfToken++;
-                    locci_a_lastIxFound_FileReadLookup = locci_a_ix_FileReadLookup;
+                    // locci_a_lastIxFound_FileReadLookup = locci_a_ix_FileReadLookup;
                 }
                 if (this._typeToConsole === true) {
                     /* this._poc_log_infos[ "ci_a_marker_logs" ][ locci_a_ix_FileReadLookup ] = (
@@ -514,7 +514,7 @@ export class WorkspaceBuilderCls {
                 // @finish if type to console.
                 continue ci_a_marker;
             }
-            locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
+            // locci_a_lastIxCompared_FileReadLookup = locci_a_ix_FileReadLookup;
             // @finish ci_a_marker. Lookup in Bitsbuffer the Token's first byte.  The first token's first byte.
             if (this._typeToConsole === true) {
                 console.log({
@@ -553,10 +553,10 @@ export class WorkspaceBuilderCls {
                 locci_b_untilThanCounter_EntriesOfTokenByte = (locci_b_maxCounter_EntriesOfTokenByte + CONST_CI_MOREOREQUAL_FINETUNER);
             }
             let locci_b_Token = loc_findIndexOpts.bbTokens[0];
-            let locci_b_strToken = "";
-            if (this._typeToConsole === true) {
-                locci_b_strToken = loc_findIndexOpts.tokens[0];
-            }
+            // let locci_b_strToken: string = "";
+            /* if ( this._typeToConsole === true ) {
+              locci_b_strToken = loc_findIndexOpts.tokens[0];
+            } */
             let locci_b_oTokenFound = {
                 numberOfBytes: 0,
                 tokenFound: false,
@@ -567,7 +567,7 @@ export class WorkspaceBuilderCls {
                 bbufOffset: 1,
                 bbufLength: fileTranspiledBitsBuf.length
             };
-            let locci_b_offsetOfToken = 1;
+            // let locci_b_offsetOfToken: number = 1;
             let locci_b_bbufOffsetOfToken = 1;
             let locci_b_bytesNumberForLookup = (locci_b_Token.length - 1);
             let locci_t_Token = loc_findIndexOpts.bbTokens[0];
@@ -608,7 +608,7 @@ export class WorkspaceBuilderCls {
                 }
                 locci_b_ix_FileReadLookup = loc_arrayOfTokenEntries[locci_b_ix_EntriesOfTokenByte] || 0;
                 locci_b_byte_FileReadLookup = fileTranspiledBitsBuf[locci_b_ix_FileReadLookup];
-                locci_b_offsetOfToken = 1;
+                // locci_b_offsetOfToken = 1;
                 locci_b_bbufOffsetOfToken = (locci_b_ix_FileReadLookup + 1);
                 if (locci_b_bytesNumberForLookup > MAX_COUNTER_c_TOKEN_LEN_EACH_BYTE_COMPARE) {
                     locci_b_bytesNumberForLookup = MAX_COUNTER_c_TOKEN_LEN_EACH_BYTE_COMPARE;
@@ -752,11 +752,11 @@ export class WorkspaceBuilderCls {
             // @finish relevant ci_b_marker block.
             // =================
             let classExportIndexOf = 1;
-            let loc_tokenExportOffset_FileRead = 1;
+            // let loc_tokenExportOffset_FileRead: number = 1;
             let loc_tokenClassOffset_FileRead = 1;
             // let loc_byte_ofTokenOffset_FileRead: number = fileTranspiledBitsBuf[ loc_tokenExportOffset_FileRead ];
-            let loc_tokenExport = loc_findIndexOpts.bbTokens[0];
-            let loc_tokenExportLen = loc_tokenExport.length;
+            // let loc_tokenExport: Uint8Array = loc_findIndexOpts.bbTokens[ 0 ];
+            // let loc_tokenExportLen: number  = loc_tokenExport.length;
             // let loc_indexof_keywordEexportClass: number = ( loc_tokenExportOffset_FileRead );
             let loc_indexof_keywordClass = loc_tokenClassOffset_FileRead;
             let loc_offsetStartFwrite = (loc_indexof_keywordClass);
@@ -909,7 +909,7 @@ export class WorkspaceBuilderCls {
         let locci_c_tokenCounter = 1;
         let locci_c_bbufCounter = 1;
         let locci_c_lastIxEquals_Counter = 1;
-        let locci_c_lastIxEquals_TokenChar = 1;
+        // let locci_c_lastIxEquals_TokenChar: number   = 1;
         let locci_c_lastIxEquals_BbufChar = 1;
         locci_c_equals = false;
         ci_c_marker: while (locci_c_tokenCounter < locm_c_untilCounterToken) {
@@ -937,7 +937,7 @@ export class WorkspaceBuilderCls {
             locci_c_bbufByte = locm_c_arrayBbuf[locci_c_bbufIx];
             locci_c_equals = (locci_c_tokenByte === locci_c_bbufByte);
             locci_c_lastIxEquals_Counter = locci_c_counter;
-            locci_c_lastIxEquals_TokenChar = locci_c_tokenIx;
+            // locci_c_lastIxEquals_TokenChar = locci_c_tokenIx;
             locci_c_lastIxEquals_BbufChar = locci_c_bbufIx;
             if (this._typeToConsole === true) {
                 this._poc_log_infos["ci_c_marker_logs"].push({
