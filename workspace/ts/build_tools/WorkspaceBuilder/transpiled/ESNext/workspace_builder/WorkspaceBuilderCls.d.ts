@@ -34,9 +34,15 @@ export declare class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
     buildPackage(packageJson: any, dataJson: any): number;
     installPackageJsonDeps(packageJson: any, packagePath: any): number;
     buildSimple(packageJson: any, packagePath: any): Promise<number>;
-    tokenLookupOffset(in_token: number[], in_bbuf: Uint8Array, in_offset_token: number, in_offset_bbuf: number, in_bytes_number: number): {
+    tokenLookupOffset(in_token: number[], in_bbuf: Uint8Array, in_offset_token: number, in_offset_bbuf: number, in_bytes_number: number, log_ci_b_ix: number): {
         numberOfBytes: number;
         tokenFound: boolean;
+        tokenOffset: number;
+        tokenLength: number;
+        offsetBbufTokenStart: number;
+        offsetBbufTokenFinish: number;
+        bbufOffset: number;
+        bbufLength: number;
     };
     cssImporterRun(confNodeCss: any, packagePath: any): number;
     transpileTypeScriptSources(tsconfigCatalogPath: any, tsconfigFileName: any): any;

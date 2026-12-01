@@ -290,7 +290,7 @@
       "path": "libraries/base_packs/fs/FileWriter",
       "name": "file-writer",
       "update-published": "Mon Jun 02 22:02:01 GMT 2025",
-      "build": true,
+      "build": false,
       "build-simple-enable": false,
       "dependencies": [
         {
@@ -339,7 +339,6 @@
         }
       ],
       "build-files": [
-        "JsonWriter.js",
         "DatasetBase.js",
         "WriteAllDataSetsCommand.js"
       ]
@@ -950,7 +949,7 @@
       "path": "libraries/base_packs/patterns/EngineAndDataRecords",
       "name": "engine-and-data-records",
       "update-published": "",
-      "build": true,
+      "build": false,
       "build-simple-enable": true,
       "dependencies": [],
       "build-files": [
