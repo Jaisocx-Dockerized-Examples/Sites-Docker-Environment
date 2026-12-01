@@ -20,7 +20,7 @@ node "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/WorkspaceBuilder/transpiled/$
     --packagePath="ts/build_tools/WorkspaceBuilder" \
     --script="cli/run.js" \
       --ProjectRoot="${IN_DOCKER_WORKSPACE_VOLUME}/ts" \
-      --BuildData="${IN_DOCKER_WORKSPACE_VOLUME}/ts/BuildData.json" \
+      --BuildData="${IN_DOCKER_WORKSPACE_VOLUME}/ts/sites_environment.json" \
       --PackagesPath="${IN_DOCKER_WORKSPACE_VOLUME}/${TYPESCRIPT_PACKAGES}/"
 
 

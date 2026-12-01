@@ -952,7 +952,7 @@
       "path": "libraries/base_packs/patterns/EngineAndDataRecords",
       "name": "engine-and-data-records",
       "update-published": "",
-      "build": false,
+      "build": true,
       "build-simple-enable": true,
       "dependencies": [],
       "build-files": [
