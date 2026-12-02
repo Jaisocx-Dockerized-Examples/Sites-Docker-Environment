@@ -1611,10 +1611,43 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       console.log(("\n\n" + transpileCommand));
     }
 
-    return this.command (
+    let loc_command: any = this.command (
       `${packagePath}`,
       transpileCommand
     );
+
+
+
+    let arrIndexJsPath: string[] = [
+      packagePath,
+      "/",
+      tsconfig["compilerOptions"]["declarationDir"],
+      "index",
+      ""
+    ];
+
+    let indexJsFnameExtension: string = ".mjs";
+    if ( compilerOptions[ "module" ] === "commonjs" ) {
+      indexJsFnameExtension = ".cjs";
+    }
+
+    arrIndexJsPath[ 4 ] = ".js";
+    let indexJsPath: string = arrIndexJsPath.join('');
+
+    arrIndexJsPath[ 4 ] = indexJsFnameExtension;
+    let indexJsMvToPath: string = arrIndexJsPath.join('');
+
+    let mvCommand: string = [ "cp -a ", indexJsPath, indexJsMvToPath ].join( " " );
+
+    if ( fs.existsSync( indexJsPath ) === true ) {
+      // @ts-ignore
+      let loc_mv_command: any = this.command (
+        `/`,
+        mvCommand
+      );
+    }
+
+    return loc_command;
   }
 
 

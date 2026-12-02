@@ -1,6 +1,8 @@
 // src/workspace_builder/workspace_builder_interfaces/WorkspaceBuilderInterface.ts
 
 
+import {TokenLookupRet} from "../workspace_builder_types/TokenLookupRet";
+
 export interface WorkspaceBuilderInterface {
 
   getIsLocalDevelopment (): number ;
@@ -42,6 +44,15 @@ export interface WorkspaceBuilderInterface {
     packageJson: any,
     packagePath: any
   ): Promise<number>;
+
+  tokenLookupOffset (
+    in_token: number[],
+    in_bbuf: Uint8Array,
+    in_offset_token: number,
+    in_offset_bbuf: number,
+    in_bytes_number: number,
+    log_ci_b_ix: number
+  ): TokenLookupRet;
 
   cssImporterRun (
     confNodeCss: any,

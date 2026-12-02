@@ -1063,7 +1063,28 @@ export class WorkspaceBuilderCls {
         if (this._typeToConsole === true) {
             console.log(("\n\n" + transpileCommand));
         }
-        return this.command(`${packagePath}`, transpileCommand);
+        let loc_command = this.command(`${packagePath}`, transpileCommand);
+        let arrIndexJsPath = [
+            packagePath,
+            "/",
+            tsconfig["compilerOptions"]["declarationDir"],
+            "index",
+            ""
+        ];
+        let indexJsFnameExtension = ".mjs";
+        if (compilerOptions["module"] === "commonjs") {
+            indexJsFnameExtension = ".cjs";
+        }
+        arrIndexJsPath[4] = ".js";
+        let indexJsPath = arrIndexJsPath.join('');
+        arrIndexJsPath[4] = indexJsFnameExtension;
+        let indexJsMvToPath = arrIndexJsPath.join('');
+        let mvCommand = ["cp -a ", indexJsPath, indexJsMvToPath].join(" ");
+        if (fs.existsSync(indexJsPath) === true) {
+            // @ts-ignore
+            let loc_mv_command = this.command(`/`, mvCommand);
+        }
+        return loc_command;
     }
     command(configCatalogPath, consoleCommand) {
         if (this._hasException === true) {

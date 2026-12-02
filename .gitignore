@@ -228,10 +228,10 @@
 /workspace/ts/cloned_repos/package.json
 
 # npm
-/workspace/ts/cloned_repos/package-lock.json
+/workspace/ts/cloned_repos/**/package-lock.json
 
 # yarn
-/workspace/ts/cloned_repos/yarn.lock
+/workspace/ts/cloned_repos/**/yarn.lock
 
 # pnpm
 /workspace/ts/cloned_repos/package.json5

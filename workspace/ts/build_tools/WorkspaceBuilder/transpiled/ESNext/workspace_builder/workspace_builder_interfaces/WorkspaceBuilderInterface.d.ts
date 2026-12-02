@@ -1,3 +1,4 @@
+import { TokenLookupRet } from "../workspace_builder_types/TokenLookupRet";
 export interface WorkspaceBuilderInterface {
     getIsLocalDevelopment(): number;
     setIsLocalDevelopment(isLocalDevelopment: number): WorkspaceBuilderInterface;
@@ -13,6 +14,7 @@ export interface WorkspaceBuilderInterface {
     buildPackage(packageJson: any, dataJson: any): number;
     installPackageJsonDeps(packageJson: any, packagePath: any): number;
     buildSimple(packageJson: any, packagePath: any): Promise<number>;
+    tokenLookupOffset(in_token: number[], in_bbuf: Uint8Array, in_offset_token: number, in_offset_bbuf: number, in_bytes_number: number, log_ci_b_ix: number): TokenLookupRet;
     cssImporterRun(confNodeCss: any, packagePath: any): number;
     transpileTypeScriptSources(tsconfigCatalogPath: any, tsconfigFileName: any): any;
     transpileTypescriptSourcesWithPath(packagePath: any, tsconfigPath: any, locale: any): any;
