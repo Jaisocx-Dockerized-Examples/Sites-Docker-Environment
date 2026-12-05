@@ -3,13 +3,17 @@
 
   --letter--address_logo--text-align:           left;
 
-  --letter--address_logo--height:               5rem;
-  --letter--address_receiver_logo--height:      3.4rem;
-  --letter--address_sender_logo--height:        2.4rem;
+  --letter_print--max-height:                   297mm; /* A4 210mm × 297mm */
+  --letter_print--max-width:                    210mm; /* A4 210mm × 297mm */
+
+  --letter--address_logo--height:               3.5rem;
+  --letter--address_receiver_logo--height:      3.5rem;
+  --letter--address_sender_logo--height:        1.83rem;
 
   --letter--address_contact--font-size:         0.9rem;
   --letter--address_contact--line-height:       1.2rem;
   --letter--address_contact--margin:            0.5rem 0 0.5rem 0;
+  --letter--address--margin:                    0 0 5rem 0;
 
   --letter--address_logo--width:                16rem;
 
@@ -20,22 +24,66 @@
   --letter--theme--font-size:                   1rem;
   --letter--theme--line-height:                 1.4rem;
   --letter--theme--letter-spacing:              0.016rem;
+  --letter--theme--margin:                      0 0 2rem 0;
+  --letter--letter_text_block--margin:          0 0 0 0;
+  --clean_start--p--margin:                     1rem 0 0 0;
+  --letter--regards--margin:                    2rem 0 0 0;
+  --letter--signature--margin:                  3rem 0 0 0;
 
   --letter--address--font-size:                 0.85rem;
   --letter--address--line-height:               1.2rem;
   --letter--address--letter-spacing:            0.003rem;
 
   --letter--address_receiver_column--width:     42%;
-  --letter--address_sender_column--width:       40%;
+  --letter--address_sender_column--width:       42%;
   --letter--address_column--justify-content:    space-between;
 
-  --letter--text--font-size:                    0.85rem;
-  --letter--text--line-height:                  1.2rem;
-  --letter--text--letter-spacing:               0.003rem;
+  --clean_start--p--font-size:                  1.2rem;
+  --clean_start--p--line-height:                1.2rem;
+
+  --clean_start--p_tags--font-size:             0.85rem;
+  --clean_start--p_tags--line-height:           0.85rem;
+  --clean_start--p_tags--letter-spacing:        0.003rem;
 
   --letter--border:                             0 solid magenta;
   --letter--address_column--border:             0 solid lime;
-  --letter--address_logo--border:               0 solid red;
+  --letter--address_logo--border:               0 solid black;
+  --letter--address_logo_img--border:           0 solid red;
+
+
+  /*
+  --letter--address_logo--align-items:          flex-start;
+  --letter--address_logo--justify-content:      flex-start;
+  */
+  --letter--address_logo_img--margin-top:       0;
+  --letter--address_receiver_logo_img--margin-top:  0;
+  --letter--address_sender_logo_img--margin-top:    0;
+
+
+  /*
+  --letter--address_logo--align-items:          center;
+  --letter--address_logo--justify-content:      flex-start;
+  */
+  --letter--address_logo_img--margin-left:      0;
+  --letter--address_receiver_logo_img--margin-left:  0.70rem;
+  --letter--address_sender_logo_img--margin-left:    0;
+
+
+  /*
+  --letter--address_logo--align-items:          center;
+  --letter--address_logo--justify-content:      flex-end;
+  */
+  --letter--address_logo_img--margin-right:     0;
+  --letter--address_receiver_logo_img--margin-right:  0;
+  --letter--address_sender_logo_img--margin-right:    0;
+
+
+  --letter--address_logo--align-items:          flex-end;
+  --letter--address_logo--justify-content:      flex-start;
+  --letter--address_logo_img--margin-bottom:    0;
+  --letter--address_receiver_logo_img--margin-bottom:  0;
+  --letter--address_sender_logo_img--margin-bottom:    0.12rem;
+
 
 
   --clean_start--rem:                           14px;
@@ -54,7 +102,7 @@
   --page--block_top--border-bottom:             0.62rem solid #bfb;
   --page--block_top--background:                #aea;
 
-  --page--block_content--padding:               5.5rem 5rem 0rem 9rem;
+  --page--block_content--padding:               7rem 5rem 0rem 9rem;
   --page--block_content--background:            #fdfdfd;
   --page--block_content--width:                 57rem;
 
@@ -62,37 +110,6 @@
   --page--block_bottom--color:                  #efe;
   --page--block_bottom--background:             darkgreen;
 
-}
-
-
-
-@page { size: A4 portrait }
-
-@media print-for-screen {
-  .jaisocx.letter_template.page.clean_start {
-    --page--block_content--padding:               1rem 5rem 0rem 9rem;
-  }
-
-  .jaisocx.letter_template.page.clean_start page block.block_top,
-  .jaisocx.letter_template.page.clean_start page block.block_bottom {
-    max-height: 0;
-    display: none;
-  }
-
-  html.jaisocx.letter_template.page.clean_start,
-  .jaisocx.letter_template.page.clean_start body,
-  .jaisocx.letter_template.page.clean_start site,
-  .jaisocx.letter_template.page.clean_start site page,
-  .jaisocx.letter_template.page.clean_start page block.block_content {
-    max-height: 297mm;
-    overflow: hidden;
-  }
-
-  .jaisocx.letter_template.page.clean_start page block.block_content {
-    top: 0;
-    left: 0;
-    height: 297mm;
-  }
 }
 
 

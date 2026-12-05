@@ -148,6 +148,32 @@
     display: block;
   }
 
+  .clean_start p {
+    line-height:             var(--clean_start--p--line-height, 1.2rem);
+    font-size:               var(--clean_start--p--font-size, 0.9rem);
+    margin:                  var(--clean_start--p--margin, 0 0 0 0);
+  }
+
+  .clean_start p:first-of-type {
+    margin:                  var(--clean_start--p_first--margin, 0 0 0 0);
+  }
+
+  .clean_start p *,
+  .clean_start block p * {
+    padding:                 var(--clean_start--p_tags--padding, 0 0 0 0);
+    margin:                  var(--clean_start--p_tags--margin, 0 0 0 0);
+
+    font-size:               var(--clean_start--p_tags--font-size, 0.9rem);
+    line-height:             var(--clean_start--p_tags--line-height, 0.9rem);
+
+    min-height:              var(--clean_start--p_tags--min-height, 0);
+    max-height:              var(--clean_start--p_tags--max-height, 0.9rem);
+    height:                  var(--clean_start--p_tags--height, 0.9rem);
+
+    overflow-x:               var(--clean_start--p_tags--overflow-x, visible);
+    overflow-y:               var(--clean_start--p_tags--overflow-y, hidden);
+  }
+
 
 
   /* @start  clean_start  scrollbar styles */
@@ -396,7 +422,7 @@
 
           <div class="Company">
             <div class="Logo">
-              <img src="images/logos/sender/logo_Jaisocx_1_title_on_the_right_side.png" />
+              <img src="images/logos/sender/logo_Jaisocx_2_title_on_the_right_side.png" />
             </div>
 
             <div class="CompanyName">
@@ -438,38 +464,38 @@
         <text> Application for Job: "The best Job since ever))" </text>
       </block>
 
-      <block class="text_block">
+      <block>
 
-        <block class="text_block">
+        <p class="text_block">
           <text> Good day, dear Company Recruiters Team. </text>
-        </block>
+        </p>
 
-        <block class="text_block">
+        <p class="text_block">
           <text> The custom application cover letter text. </text>
-        </block>
+        </p>
 
-        <block class="text_block">
+        <p class="text_block">
           <text> The custom application cover letter text in block 2. </text>
           <text> The custom application cover letter text in block 2. </text>
           <text> The custom application cover letter text in block 2. </text>
           <text> The custom application cover letter text in block 2. </text>
           <text> The custom application cover letter text in block 2. </text>
-        </block>
+        </p>
 
-        <block class="text_block">
+        <p class="text_block">
           <text> The custom application cover letter text in block 3. </text>
           <text> The custom application cover letter text in block 3. </text>
           <text> The custom application cover letter text in block 3. </text>
           <text> The custom application cover letter text in block 3. </text>
           <text> The custom application cover letter text in block 3. </text>
-        </block>
+        </p>
 
       </block>
 
 
 
-      <block class="text_block regards">
-        <text class="Regards"> Friendly Greeting, </text>
+      <block class="text_block Regards">
+        <text class="greeting"> Friendly Greeting, </text>
         <text class="Name"> &lt;Your Name&gt; </text>
       </block>
 
