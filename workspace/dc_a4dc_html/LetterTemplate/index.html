@@ -4,7 +4,7 @@
 
   <!-- FAVICON -->
 <link
-  rel="icon"
+  rel="favicon"
   type="image/x-icon"
   href="favicon/Icon_Jaisocx.ico"
 />
@@ -19,6 +19,19 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
 
+
+  <link
+    type="text/css"
+    charset="UTF-8"
+    rel="stylesheet"
+    href="css/letter_theme_base.css"
+  />
+  <link
+    type="text/css"
+    charset="UTF-8"
+    rel="stylesheet"
+    href="css/letter_styles_main.css"
+  />
 
 <style name="clean_start_zero_just_html">
 
@@ -39,7 +52,7 @@
     --clean_start--scrollbar--color:                    lime #eafdfa;
 
     --clean_start--site--box-sizing:         border-box;
-    --clean_start--all_tags--box-sizing:     border-box;
+    --clean_start--all_tags--box-sizing:     content-box;
   }
 
 
@@ -193,26 +206,6 @@
 
 <style name="page_styles">
 
-  .letter_template.page.clean_start {
-    --page--site--background: #eafeee;
-
-    --page--h1--padding: 0.14rem 0.6rem 0.14rem 0.6rem;
-
-    --page--block_top--padding: 1.4rem 3rem 1rem 3rem;
-    --page--block_top--border-bottom: 0.62rem solid #bfb;
-    --page--block_top--background: #aea;
-
-    --page--block_content--padding: 5.5rem 3rem 30rem 3rem;
-    --page--block_content--background: #fdfdfd;
-    --page--block_content--width: 70%;
-
-    --page--block_bottom--padding: 1rem 3rem 0.55rem 3rem;
-    --page--block_bottom--color: #efe;
-    --page--block_bottom--background: darkgreen;
-  }
-
-
-
   .page.clean_start h1 {
     padding:                    var(--page--h1--padding, 0.14rem 0.6rem 0.14rem 0.6rem);
     font-size:                  0.79rem;
@@ -237,6 +230,9 @@
   }
 
   .page.clean_start .block_top {
+    --clean_start--all_tags--box-sizing: border-box;
+
+
     position: fixed;
     top: 0;
     left: 0;
@@ -259,6 +255,7 @@
   }
 
   .page.clean_start .block_content {
+    box-sizing: border-box;
 
     padding: var(--page--block_content--padding, 5.5rem 3rem 30rem 3rem);
     margin: 0 auto 0 auto;
@@ -272,6 +269,9 @@
   }
 
   .page.clean_start .block_bottom {
+    --clean_start--all_tags--box-sizing: border-box;
+
+
     position: fixed;
     bottom: 0;
     width: 100%;
@@ -346,95 +346,159 @@
       </ul>
     </nav>
   </block>
+  <!-- @finish block top -->
 
 
 
   <block class="block_content">
 
-    <block class="block_addresses">
-      <div class="address-col address-col-first">
-        <div class="company letter_first">
-          <div class="logo">
-            <img src="images/logos/recipient/logoipsum-227.png" />
+    <block class="block_letter_addresses">
+
+        <block class="Address_column Address_column_1 receiver">
+
+          <div class="Company">
+
+            <div class="Logo">
+              <img src="images/logos/receiver/logoipsum-344.png" />
+            </div>
+
+            <div class="CompanyName">
+              <text> Logo Impsum </text>
+            </div>
           </div>
-          <div class="companyName">Logo Impsum</div>
-        </div>
-        <div class="contactPerson">
-          to: Logo Impsum Recruiters Team
-        </div>
-        <div class="postal-address">
-          <div class="postal-address-line">
-            <span class="street">CompanyStreet 1</span>
+
+          <div class="ContactPerson">
+            <label> to: </label>
+            <text> Logo Impsum Recruiters Team </text>
           </div>
-          <div class="postal-address-line">
-            <span class="zip">345678</span>
-            <span class="town">Town</span>
+
+          <div class="postal_address">
+            <div class="postal_address_line">
+              <text class="street"> CompanyStreet 1 </text>
+            </div>
+            <div class="postal_address_line">
+              <text class="zip"> 345678 </text>
+              <text class="town"> Town </text>
+            </div>
+            <div class="postal_address_line">
+              <text class="land"> Land </text>
+            </div>
           </div>
-          <div class="postal-address-line">
-            <span class="land">Land</span>
+
+          <div class="email"><a href="mailto:"> jobs@logo_impsum_company.com </a></div>
+
+        </block>
+        <!-- @finish block letter address column 1, receiver -->
+
+
+
+        <block class="Address_column Address_column_2 sender">
+
+          <div class="Company">
+            <div class="Logo">
+              <img src="images/logos/sender/logo_Jaisocx_1_title_on_the_right_side.png" />
+            </div>
+
+            <div class="CompanyName">
+              <text> &lt;Company Name&gt; </text>
+            </div>
           </div>
-        </div>
-        <div class="email"><a href="mailto:">jobs@logo_impsum_company.com</a></div>
-      </div>
-      <div class="address-col address-col-second">
-        <!--<div class="adress-col-second-margin"></div>-->
-        <div class="company applicant">
-          <div class="logo">
-            <img src="../../cdn_sites/images/Logos_of_letter_template/Logo_left/cropped_logo_left/logo_letter_template_2_title_on_the_right_side.png" />
+
+          <div class="ContactPerson">
+            <label> from: </label>
+            <text> &lt;Your Name&gt; </text>
           </div>
-          <div class="companyName">&lt;Your Name&gt;</div>
-        </div>
-        <div class="contactPerson">
-          &lt;Your Name&gt;
-        </div>
-        <div class="postal-address">
-          <div class="postal-address-line">
-            <span class="street">StreeetInTown 1</span>
+
+          <div class="postal_address">
+            <div class="postal_address_line">
+              <text class="street"> StreeetInTown 1 </text>
+            </div>
+            <div class="postal_address_line">
+              <text class="zip"> 12378745 </text>
+              <text class="town"> Town </text>
+            </div>
+            <div class="postal_address_line">
+              <text class="land"> Country </text>
+            </div>
           </div>
-          <div class="postal-address-line">
-            <span class="zip">12378745</span>
-            <span class="town">Town</span>
-          </div>
-          <div class="postal-address-line">
-            <span class="land">Country</span>
-          </div>
-        </div>
-        <div class="email">
-          <a href="mailto:&lt;Your Name&gt;@gmail.com">&lt;Your Name&gt;@gmail.com</a>
-        </div>
-      </div>
+
+          <a href="mailto:&lt;Your Name&gt;@gmail.com"> &lt;Your Name&gt;@gmail.com </a>
+
+        </block>
+        <!-- @finish block address column 2, sender -->
+
     </block>
+    <!-- @finish block addresses -->
 
 
 
-    <div class="paragraph theme">Application for Job: "The best Job since ever))"</div>
-    <div class="text">
-        <span class="paragraph">
-            Good day, dear Company Recruiters Team.
-        </span>
-        <span class="paragraph">
-            The custom application cover letter text.
-        </span>
-        <span class="paragraph">
-            The custom application cover letter text 2.
-        </span>
-        <span class="paragraph">
-            The custom application cover letter text 3.
-        </span>
-    </div>
-    <span class="line regards">Friendly Greeting,</span>
-    <span class="line name">&lt;Your Name&gt;</span>
+    <block class="block_letter">
 
-    <div class="signature">
-        <span class="date-and-place">
-            <strong>Place:</strong>
-            <span>Town, Land</span>
-            <strong>Date: </strong>
-            <span>&lt;DateTime&gt;</span>
-        </span>
-    </div>
+      <block class="text_block theme">
+        <text> Application for Job: "The best Job since ever))" </text>
+      </block>
+
+      <block class="text_block">
+
+        <block class="text_block">
+          <text> Good day, dear Company Recruiters Team. </text>
+        </block>
+
+        <block class="text_block">
+          <text> The custom application cover letter text. </text>
+        </block>
+
+        <block class="text_block">
+          <text> The custom application cover letter text in block 2. </text>
+          <text> The custom application cover letter text in block 2. </text>
+          <text> The custom application cover letter text in block 2. </text>
+          <text> The custom application cover letter text in block 2. </text>
+          <text> The custom application cover letter text in block 2. </text>
+        </block>
+
+        <block class="text_block">
+          <text> The custom application cover letter text in block 3. </text>
+          <text> The custom application cover letter text in block 3. </text>
+          <text> The custom application cover letter text in block 3. </text>
+          <text> The custom application cover letter text in block 3. </text>
+          <text> The custom application cover letter text in block 3. </text>
+        </block>
+
+      </block>
+
+
+
+      <block class="text_block regards">
+        <text class="Regards"> Friendly Greeting, </text>
+        <text class="Name"> &lt;Your Name&gt; </text>
+      </block>
+
+    </block>
+    <!-- @finish block letter -->
+
+
+
+    <block class="block_letter_signature">
+
+        <block class="date_n_place">
+
+          <block class="text_block place">
+            <label> Place: </label>
+            <text> Town, Land </text>
+          </block>
+
+          <block class="text_block date">
+            <label> Date: </label>
+            <text> &lt;DateTime&gt; </text>
+          </block>
+
+        </block>
+
+    </block>
+    <!-- @finish block letter signature -->
 
   </block>
+  <!-- @finish block content -->
 
 
 
@@ -444,6 +508,7 @@
       <li><text>  Jaisocx &#8482; &#169;  </text></li>
     </ul>
   </block>
+  <!-- @finish block bottom -->
 
 </page>
 </site>

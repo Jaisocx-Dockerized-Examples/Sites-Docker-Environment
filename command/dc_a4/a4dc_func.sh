@@ -15,12 +15,12 @@ a4dc_func() {
   local https_auth_user="${11}"
   local https_auth_p="${12}"
 
+  jaisocx_port_internal_network=8447
+
 # after line 27:
 #      --user-password "${user_pwd}" \
 #      --disallow-print \
 #      --disallow-copy \
-
-  jaisocx_port_internal_network=8532
 
 #  prince --media=print-for-screen "http://${JAISOCX_DOMAIN_NAME}:${JAISOCX_HTTP_FLAT_PORT}/Letters/${letter_name}/${html_doc}" \
   prince --media=print-for-screen "https://${JAISOCX_DOMAIN_NAME}:${jaisocx_port_internal_network}/Letters/${letter_name}/${html_doc}" \

@@ -1,28 +1,98 @@
 
-html.jsx.letter_template {
+.letter_template.page.clean_start {
 
-  --main-font-family: LibreFranklin;
-  --theme-font-family: var(--main-font-family);
+  --letter--address_logo--text-align:           left;
+
+  --letter--address_logo--height:               5rem;
+  --letter--address_receiver_logo--height:      3.4rem;
+  --letter--address_sender_logo--height:        2.4rem;
+
+  --letter--address_contact--font-size:         0.9rem;
+  --letter--address_contact--line-height:       1.2rem;
+  --letter--address_contact--margin:            0.5rem 0 0.5rem 0;
+
+  --letter--address_logo--width:                16rem;
+
+  --letter--font-family:                        var(--clean_start--sans--font-family, "Arial");
+  --letter--theme--font-family:                 var(--clean_start--sans--font-family, "Arial");
+  --letter--address--font-family:               var(--clean_start--sans--font-family, "Arial");
+
+  --letter--theme--font-size:                   1rem;
+  --letter--theme--line-height:                 1.4rem;
+  --letter--theme--letter-spacing:              0.016rem;
+
+  --letter--address--font-size:                 0.85rem;
+  --letter--address--line-height:               1.2rem;
+  --letter--address--letter-spacing:            0.003rem;
+
+  --letter--address_receiver_column--width:     42%;
+  --letter--address_sender_column--width:       40%;
+  --letter--address_column--justify-content:    space-between;
+
+  --letter--text--font-size:                    0.85rem;
+  --letter--text--line-height:                  1.2rem;
+  --letter--text--letter-spacing:               0.003rem;
+
+  --letter--border:                             0 solid magenta;
+  --letter--address_column--border:             0 solid lime;
+  --letter--address_logo--border:               0 solid red;
+
+
+  --clean_start--rem:                           14px;
+  --clean_start--all_tags--font-family:         var(--clean_start--sans--font-family, "Arial");
+  --clean_start--all_tags--font-size:           0.85rem;
+  --clean_start--all_tags--line-height:         1.2rem;
+  --clean_start--all_tags--box-sizing:          content-box;
 
 
 
-  --jsx--css-clean-start-2--rem: 14px;
+  --page--site--background:                     #eafeee;
 
-  --jsx--css-clean-start-2--site--width: 57rem;
-  --jsx--css-clean-start-2--site--min-width: var(--jsx--css-clean-start-2--site--width);
+  --page--h1--padding:                          0.14rem 0.6rem 0.14rem 0.6rem;
 
-  --jsx--css-clean-start-2--site--margin: 0 auto 0 auto;
+  --page--block_top--padding:                   1.4rem 3rem 1rem 3rem;
+  --page--block_top--border-bottom:             0.62rem solid #bfb;
+  --page--block_top--background:                #aea;
 
-  --jsx--css-clean-start-2--site--padding-top: 0;
-  --jsx--css-clean-start-2--site--padding-left: 5rem;
-  --jsx--css-clean-start-2--site--padding-right: 9rem;
-  --jsx--css-clean-start-2--site--padding-bottom: 5rem;
+  --page--block_content--padding:               5.5rem 5rem 0rem 9rem;
+  --page--block_content--background:            #fdfdfd;
+  --page--block_content--width:                 57rem;
 
-  --jsx--css-clean-start-2--all-tags--font-family: var(--theme-font-family);
+  --page--block_bottom--padding:                1rem 3rem 0.55rem 3rem;
+  --page--block_bottom--color:                  #efe;
+  --page--block_bottom--background:             darkgreen;
 
-  --jsx--css-clean-start-2--all-tags--font-size: 0.85rem;
-  --jsx--css-clean-start-2--all-tags--line-height: 1.2rem;
+}
 
+
+
+@page { size: A4 portrait }
+
+@media print-for-screen {
+  .jaisocx.letter_template.page.clean_start {
+    --page--block_content--padding:               1rem 5rem 0rem 9rem;
+  }
+
+  .jaisocx.letter_template.page.clean_start page block.block_top,
+  .jaisocx.letter_template.page.clean_start page block.block_bottom {
+    max-height: 0;
+    display: none;
+  }
+
+  html.jaisocx.letter_template.page.clean_start,
+  .jaisocx.letter_template.page.clean_start body,
+  .jaisocx.letter_template.page.clean_start site,
+  .jaisocx.letter_template.page.clean_start site page,
+  .jaisocx.letter_template.page.clean_start page block.block_content {
+    max-height: 297mm;
+    overflow: hidden;
+  }
+
+  .jaisocx.letter_template.page.clean_start page block.block_content {
+    top: 0;
+    left: 0;
+    height: 297mm;
+  }
 }
 
 

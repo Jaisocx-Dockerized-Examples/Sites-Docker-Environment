@@ -10,6 +10,8 @@ WHETHER_DEV_MODE="true"
 
 A4DC_INSTALL_TARBALL_RELOAD=false
 
+jaisocx_port_internal_network=8447
+
 # cd ~  && pwd
 cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd
 

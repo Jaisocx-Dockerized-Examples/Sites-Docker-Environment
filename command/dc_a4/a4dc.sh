@@ -2,12 +2,12 @@
 
   . "./.env"
   . "./.env_beyond_yml"
-  . "./command.env_a4dc"
-  . "./commandsecurity/.https_auth_creds"
-  . "./commandsecurity/.owner_pwd"
-  user_pwd="$( cat "./commandsecurity/.user_pwd")"
+  . "./command/dc_a4/.env_a4dc"
+  . "./command/dc_a4/security/.https_auth_creds"
+  . "./command/dc_a4/security/.owner_pwd"
+  user_pwd="$( cat "./command/dc_a4/security/.user_pwd")"
   gen_path="gen/${doc_name}${letter_name}.pdf"
-  func_contents="$(cat "./commanda4dc_func.sh")"
+  func_contents="$(cat "./command/dc_a4/a4dc_func.sh")"
 
   script_sources="
       . \"/home/${USER_A4DC_NAME}/.bashrc\"
