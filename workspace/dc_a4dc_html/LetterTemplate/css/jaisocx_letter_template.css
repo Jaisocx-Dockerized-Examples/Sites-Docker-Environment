@@ -1,9 +1,10 @@
+/* @Jaisocx LetterTemplate/css/jaisocx_letter_template.css */
 
 @page { size: A4 portrait }
 
 @media print-for-screen {
-  .letter_template.page.clean_start {
-    --page--block_content--padding:               3rem 5rem 0rem 9rem;
+  html.letter_template.page.clean_start {
+    font-size: var(--letter_print--rem, 10px);
   }
 
   .letter_template.page.clean_start page block.block_top,
@@ -25,27 +26,24 @@
   .jaisocx.letter_template.page.clean_start page block.block_content {
     position:          relative;
 
+    padding:           var(--letter_print--block_content--padding, 5rem 5rem 0rem 9rem);
+
     top:               0;
     left:              0;
 
-    max-height:        var(--letter_print--max-height);
-    height:            var(--letter_print--max-height);
+    max-height:        var(--letter_print--max-height, 297mm);
+    height:            var(--letter_print--max-height, 297mm);
 
-    max-width:         var(--letter_print--max-width);
-    width:             var(--letter_print--max-width);
+    max-width:         var(--letter_print--max-width, 210mm);
+    width:             var(--letter_print--max-width, 210mm);
   }
 }
 
 
 
 .jaisocx.letter_template.page.clean_start page block.block_content {
-  max-height:        var(--letter_print--max-height);
-  overflow:          hidden;
-}
-
-.jaisocx.letter_template.page.clean_start page block.block_content {
-  width:             var(--letter_print--max-width);
-  max-width:         var(--letter_print--max-width);
+  width:             var(--page--block_content--width, 79.37rem);
+  max-width:         var(--page--block_content--width, 79.37rem);
 }
 
 
@@ -153,6 +151,7 @@ html.letter_template page block.block_content block.block_letter_addresses .Addr
   overflow-y:        hidden;
 }
 
+
 html.letter_template page block.block_content block.block_letter_addresses .Address_column.receiver .Company .Logo img {
   height:           var(--letter--address_receiver_logo--height, 3rem);
 
@@ -187,21 +186,22 @@ html.letter_template page block.block_content block.block_letter_addresses .Addr
 }
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: stretch;
+  width:             100%;
+  display:           flex;
+  flex-direction:    row;
+  align-items:       center;
+  justify-content:   stretch;
 
-  margin: 0;
-  line-height: 1rem;
+  margin:            var(--letter--address_line--margin, 0 0 0.3rem 0);
+  line-height:       var(--letter--address_line--line-height, 1.2rem);
+  font-size:         var(--letter--address_line--font-size, 0.85rem);
 }
 
 
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line text {
-  display: inline-block;
-  margin-right: 0.3rem;
+  display:           inline-block;
+  margin-right:      0.3rem;
 }
 
 /*
@@ -223,27 +223,27 @@ html.letter_template page block.block_content block.block_letter_addresses .Addr
 */
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line .land {
-  font-weight: 600;
-  font-size: 0.8rem;
-  color: var(--text-color-bold-light);
+  font-weight:         600;
+  font-size:           0.8rem;
+  color:               var(--text-color-bold-light);
 }
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .email {
-  line-height:    var(--letter--address--font-size);
-  font-size:      var(--letter--address--font-size);
+  line-height:         var(--letter--address--font-size);
+  font-size:           var(--letter--address--font-size);
 }
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .email a {
-  line-height:    var(--letter--address--line-height);
-  font-size:      var(--letter--address--font-size);
+  line-height:         var(--letter--address--line-height);
+  font-size:           var(--letter--address--font-size);
 }
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column.receiver {
-  width:    var(--letter--address_receiver_column--width, 42%);
+  width:               var(--letter--address_receiver_column--width, 42%);
 }
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column.sender {
-  width:    var(--letter--address_sender_column--width, 42%);
+  width:               var(--letter--address_sender_column--width, 42%);
 }
 /* @finish block_content letter_addresses */
 
@@ -278,9 +278,9 @@ html.letter_template page block.block_letter block {
 }
 
 html.letter_template page block.block_letter .Regards {
-  font-family: Satisfy;
-  font-size: 1.2rem;
-  font-weight: 200;
+  font-family:         Satisfy;
+  font-size:           1.2rem;
+  font-weight:         200;
   margin:              var(--letter--regards--margin, 0 0 0 0);
 }
 /* @finish block letter */
@@ -288,61 +288,61 @@ html.letter_template page block.block_letter .Regards {
 
 
 html.letter_template page block.block_letter_signature {
-  border: var(--letter--border, 1px solid red);
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: flex-end;
+  border:              var(--letter--border, 1px solid red);
+  display:             flex;
+  flex-direction:      row;
+  justify-content:     flex-start;
+  align-items:         flex-end;
   margin:              var(--letter--signature--margin, 1rem 0 0 0);
 }
 
 html.letter_template page block.block_letter_signature .date_n_place {
-  display: block;
+  display:             block;
 }
 
 html.letter_template page block.block_letter_signature .date_n_place .text_block {
-  display: inline-block;
+  display:             inline-block;
 }
 html.letter_template page block.block_letter_signature .date_n_place .text_block.place {
-  display: inline-block;
-  margin-right: 3rem;
+  display:             inline-block;
+  margin-right:        3rem;
 }
 html.letter_template page block.block_letter_signature .date_n_place .text_block.date {
-  display: inline-block;
+  display:             inline-block;
 }
 
 
 
 html.letter_template page block.block_letter_signature .date_n_place .text_block label {
-  display: inline-block;
-  margin: 0 0.4rem 0 0;
-  font-weight: 900;
+  display:             inline-block;
+  margin:              0 0.4rem 0 0;
+  font-weight:         900;
 }
 
 html.letter_template page block.block_letter_signature .date_n_place .text_block text {
-  display: inline-block;
+  display:             inline-block;
 }
 
 
 
 html.letter_template page block.block_letter_signature .signature-img-parent {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: flex-start;
-  height: 2.3rem;
-  width: auto;
-  box-sizing: border-box;
-  padding: 0;
+  display:             flex;
+  flex-direction:      row;
+  align-items:         baseline;
+  justify-content:     flex-start;
+  height:              2.3rem;
+  width:               auto;
+  box-sizing:          border-box;
+  padding:             0;
 }
 
 html.letter_template page block.block_letter_signature .signature-img-parent img {
-  display: block;
-  height: 100%;
-  width: auto;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  display:             block;
+  height:              100%;
+  width:               auto;
+  margin:              0;
+  padding:             0;
+  box-sizing:          border-box;
 }
 
 
