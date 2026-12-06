@@ -27,11 +27,11 @@
 📐   836k  📚  command/
 📐     9k    🗂  base/        ✨  invokes js or ts the fine way. in plan php_invoke, java, py, mysql, nosql, ...
 📐     2k    🗂  common/      💡  just pair of bash examples...
-📐    10k    🗂  dc_a4/       ✨  A4 electronique docs by a converted html page. Keys, .env, bash function.
-📐     2k    🗂  dc_php/      💡  how to invoke php by docker
-📐    33k    🗂  dc_ts/       ✨  building a ts/js bib, having typescript installed centrally, pair of helping bash examples.
-📐     3k    🗂  docker/      💡  how to install docker and the compose plugin.
-📐   777k    🗂  https_keys/  💡  how to apply for the new TLS cert and to convert the cert for https by Java and Node.js.
+📐    10k    🗂  dc_a4/       ✨  A4 electronique docs by a converted html page. Keys, .env, bash function
+📐     2k    🗂  dc_php/      💡  how to invoke php by docker. in plan the few bugfixes...
+📐    33k    🗂  dc_ts/       ✨  building a ts/js bib, having typescript installed centrally, pair of helping bash examples
+📐     3k    🗂  docker/      💡  how to install docker and the compose plugin
+📐   777k    🗂  https_keys/  💡  how to apply for the new TLS cert and to convert the cert for https by Java and Node.js
 ```
 
 
