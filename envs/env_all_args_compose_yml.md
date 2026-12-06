@@ -1,3 +1,8 @@
+
+# env all ARGs in compose.yml
+
+
+```env
 #!/bin/bash
 
 # -------------------------
@@ -180,5 +185,6 @@
 
 # -- PHP FPM --
   PHP_FPM_LISTEN_MODE=0660
+```
 
 

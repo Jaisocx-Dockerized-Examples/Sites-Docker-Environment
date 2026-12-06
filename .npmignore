@@ -8,7 +8,6 @@
 /workspace/ts/build_tools/command/tsvm/yarn
 
 
-
 /.idea
 
 /.vscode/*.code-profile
@@ -19,16 +18,22 @@
 /build
 /env_backups
 /dockerfiles_backups
+
 /security
+/**/security
+
 /INSTALL_copy_env_examples.sh
 /SETUP_Jaisocx_SitesTools.sh
 /setup_Jaisocx_SitesTools.sh
 
 
-
 # -- SENSITIVE DATA, CREDENTIALS AND ENV VARIABLES --
-/commandsecurity
-/command.env
+/cmd/security
+/cmd/.env
+
+/command/security
+/command/.env
+
 /.env
 /.env_all_args
 /.env_beyond_yml
@@ -203,6 +208,7 @@
 /cdn_sites/node_cdn_installs/.pnpmfile.cjs
 /**/node_cdn_installs/.pnpmfile.cjs
 
+/qodana.yaml
 
 
 
@@ -214,14 +220,18 @@
 /workspace/ts/cloned_repos/composer.json
 /workspace/ts/cloned_repos/composer.lock
 
+
+
+
+
 # node_modules by npm, yarn, or pnpm
 /workspace/ts/cloned_repos/package.json
 
 # npm
-/workspace/ts/cloned_repos/package-lock.json
+/workspace/ts/cloned_repos/**/package-lock.json
 
 # yarn
-/workspace/ts/cloned_repos/yarn.lock
+/workspace/ts/cloned_repos/**/yarn.lock
 
 # pnpm
 /workspace/ts/cloned_repos/package.json5
