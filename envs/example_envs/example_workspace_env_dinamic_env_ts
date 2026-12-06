@@ -1,0 +1,83 @@
+#!/bin/bash
+
+#; -----------------------------------------------
+#; PORTS Dockerfile
+#; -----------------------------------------------
+# EXPOSE 80
+# EXPOSE 443
+#
+# EXPOSE 8445
+# EXPOSE 8449
+# EXPOSE 9445
+# EXPOSE 9443
+#
+# EXPOSE 8085
+# EXPOSE 3000
+
+
+#; -----------------------------------------------
+#; PORTS .env_ts
+#; -----------------------------------------------
+# node_https_publish_port=8445
+# node_https_sites_tools_publish_port=8449
+# jaisocx_express_publish_port=9445
+# express_secure_publish_port=9443
+
+# node_http_flat_publish_port=8085
+# express_publish_port=3000
+
+
+
+
+
+TYPING_PROMPT_SYMBOL='$ '
+PS1='\n\s_\v    docker ${WORKSPACE_NAME} ts \u ${TYPING_PROMPT_SYMBOL}'
+# PS1='\s \$ '
+
+
+
+# -- DEVELOPMENT MODE --
+# turns on echo to console, seen in console on command: $_ docker compose -f <filename of compose.yml> logs <service name>
+WHETHER_DEV_MODE="true"
+
+# ts dynamique .env offline setting:
+NODE_INSTALL_TARBALL_RELOAD=false
+
+
+
+private_key_path="/opt/jaisocx/sites_docker_environment/workspace/https_keys/Basetasks_site/2026_2027_Basetasks_site/2026_2027_basetasks_site.key"
+ssl_cert_path="/opt/jaisocx/sites_docker_environment/workspace/https_keys/Basetasks_site/2026_2027_Basetasks_site/2026_2027_bundle_for_node_basetasks_site.crt"
+
+
+
+start_node_https=true
+node_https_publish_port=8445
+node_https_publish_folder="/opt/jaisocx/sites_docker_environment/workspace/cdn_sites"
+
+
+
+start_node_sites_tools_https=true
+node_https_sites_tools_publish_port=8449
+
+#; /opt/jaisocx/sites_docker_environment/workspace/${TYPESCRIPT_PACKAGES}/libraries
+#; .env: TYPESCRIPT_PACKAGES="ts/cloned_repos/jaisocx_sites_tools"
+node_https_sites_tools_publish_rel_folder="libraries"
+
+
+
+start_node_http_flat=true
+node_http_flat_publish_port=8085
+node_http_flat_publish_folder="/opt/jaisocx/sites_docker_environment/workspace/cdn_sites"
+
+
+
+start_jaisocx_express=true
+jaisocx_express_publish_port=9445
+
+start_express_secure=true
+express_secure_publish_port=9443
+
+start_express_flat=true
+express_publish_port=3000
+
+

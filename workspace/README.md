@@ -31,6 +31,11 @@
 
 ## Folders in the workspace
 
+### CDN
+
+[./cdn_sites/README.md](./cdn_sites/README.md)
+
+
 
 ### 1.  Folders for the dockerized services:
 
