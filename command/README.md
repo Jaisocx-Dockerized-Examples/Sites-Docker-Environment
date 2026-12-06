@@ -23,7 +23,7 @@
 
 ```ls
 📐   836k  📚  command/
-📐     9k    🗂  base/        ✨  invokes js or ts the fine way.
+📐     9k    🗂  base/        ✨  invokes js or ts the fine way. in plan php_invoke, java, py, mysql, nosql, ... for other services, the review planned for the Jaisocx &#8482; &#169; ENTRYPOINT.sh Templates in docker_compose/Alpine/docker/like_a4dc/*.sh
 📐     2k    🗂  common/      💡  just pair of bash examples...
 📐    10k    🗂  dc_a4/       ✨  A4 electronique docs by a converted html page. Keys, .env, bash function.
 📐     2k    🗂  dc_php/      💡  how to invoke php by docker
