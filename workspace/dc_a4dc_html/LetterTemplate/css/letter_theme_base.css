@@ -13,7 +13,7 @@
   --letter--address_contact--font-size:         0.9rem;
   --letter--address_contact--line-height:       1.2rem;
   --letter--address_contact--margin:            0.5rem 0 0.5rem 0;
-  --letter--address--margin:                    0 0 5rem 0;
+  --letter--address--margin:                    0 0 9rem 0;
 
   --letter--address_logo--width:                16rem;
 
@@ -24,7 +24,7 @@
   --letter--theme--font-size:                   1rem;
   --letter--theme--line-height:                 1.4rem;
   --letter--theme--letter-spacing:              0.016rem;
-  --letter--theme--margin:                      0 0 2rem 0;
+  --letter--theme--margin:                      0 0 3rem 0;
   --letter--letter_text_block--margin:          0 0 0 0;
   --clean_start--p--margin:                     1rem 0 0 0;
   --letter--regards--margin:                    2rem 0 0 0;
@@ -86,11 +86,23 @@
 
 
 
-  --clean_start--rem:                           14px;
+  --clean_start--rem:      10px;
   --clean_start--all_tags--font-family:         var(--clean_start--sans--font-family, "Arial");
-  --clean_start--all_tags--font-size:           0.85rem;
-  --clean_start--all_tags--line-height:         1.2rem;
-  --clean_start--all_tags--box-sizing:          content-box;
+
+  --clean_start--all_tags--font-size:      0.9rem;
+  --clean_start--all_tags--line-height:    1.2rem;
+  --clean_start--all_tags--letter-spacing: 0;
+  --clean_start--all_tags--color:          black;
+
+  --clean_start--site--box-sizing:         border-box;
+  --clean_start--all_tags--box-sizing:     content-box;
+
+  --clean_start--site--background:         darkgreen;
+  --clean_start--body_tag--background:     darkgreen;
+
+  --clean_start--scrollbar-thumb--background-color:   lime;
+  --clean_start--scrollbar-track--background-color:   #eafdfa;
+  --clean_start--scrollbar--color:                    lime #eafdfa;
 
 
 

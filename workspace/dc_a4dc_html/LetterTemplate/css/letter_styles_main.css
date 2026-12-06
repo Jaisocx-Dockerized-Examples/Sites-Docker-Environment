@@ -3,7 +3,7 @@
 
 @media print-for-screen {
   .letter_template.page.clean_start {
-    --page--block_content--padding:               1rem 5rem 0rem 9rem;
+    --page--block_content--padding:               3rem 5rem 0rem 9rem;
   }
 
   .letter_template.page.clean_start page block.block_top,
@@ -34,6 +34,18 @@
     max-width:         var(--letter_print--max-width);
     width:             var(--letter_print--max-width);
   }
+}
+
+
+
+.jaisocx.letter_template.page.clean_start page block.block_content {
+  max-height:        var(--letter_print--max-height);
+  overflow:          hidden;
+}
+
+.jaisocx.letter_template.page.clean_start page block.block_content {
+  width:             var(--letter_print--max-width);
+  max-width:         var(--letter_print--max-width);
 }
 
 
@@ -185,22 +197,30 @@ html.letter_template page block.block_content block.block_letter_addresses .Addr
   line-height: 1rem;
 }
 
+
+
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line text {
   display: inline-block;
   margin-right: 0.3rem;
 }
 
+/*
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line .street {
   
 }
+*/
 
+/*
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line .zip {
   
 }
+*/
 
+/*
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line .town {
   
 }
+*/
 
 html.letter_template page block.block_content block.block_letter_addresses .Address_column .postal_address .postal_address_line .land {
   font-weight: 600;
@@ -231,6 +251,7 @@ html.letter_template page block.block_content block.block_letter_addresses .Addr
 
 html.letter_template page block.block_letter {
   border:              var(--letter--border, 1px solid red);
+
 }
 
 html.letter_template page block.block_letter .text_block.theme {
