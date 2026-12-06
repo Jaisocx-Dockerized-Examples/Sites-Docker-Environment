@@ -51,94 +51,110 @@
 
 
 
-
-
 ## deploid
 
   >  ✨  the very ease newest sites tools, for the entry level sites learners, too. Hoping no hidden catch by my sites tools)) I'm on upgrades, cleanup and code review 8h x 5d...
 
 
+
 📚  the index of the deploid `workspace/cdn_sites/`
 
-index.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/index.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/index.html)
+`index.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/index.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/index.html)
 
+---
 
 ✨  aligning framework template just several K
 
-clean_start_2026__all .html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__all.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__all.html)
+`clean_start_2026__all .html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__all.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__all.html)
 
+---
 
 ✨  numbered lines tool, the fresh 2026 November review
 
-css_sites_tool__code_snippet.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/css_sites_tool__code_snippet.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/css_sites_tool__code_snippet.html)
+`css_sites_tool__code_snippet.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/css_sites_tool__code_snippet.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/css_sites_tool__code_snippet.html)
 
+---
 
 🌐  json styling tool by a tree like view. the very next time review planned
 
-json_styling_tool__tree.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_styling_tool__tree.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_styling_tool__tree.html)
+`json_styling_tool__tree.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_styling_tool__tree.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_styling_tool__tree.html)
 
+---
 
 💡  have known a couple of Unicode symbols look like icons, too
 
-unicode_icons__clean_start.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__clean_start.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__clean_start.html)
+`unicode_icons__clean_start.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__clean_start.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__clean_start.html)
 
+---
 
 🌐  2012 the nice try of year AD 2012 for the responsive html template
 
-ICE_Cube_2012_gummy.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/ICE_Cube_2012_gummy.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/ICE_Cube_2012_gummy.html)
+`ICE_Cube_2012_gummy.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/ICE_Cube_2012_gummy.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/ICE_Cube_2012_gummy.html)
 
+---
 
 🌐  2024 our Jaisocx Sites Server docs  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/sites/jaisocx_com/documentation.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/sites/jaisocx_com/documentation.html)
 
+---
 
 ✨  QA fonts tool, saving up for sites loading by mobile network
 
-spa__fonts_os_installed.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__fonts_os_installed.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__fonts_os_installed.html)
+`spa__fonts_os_installed.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__fonts_os_installed.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__fonts_os_installed.html)
 
+---
 
 ✨  QA `node_modules` tool
 
-spa__lock_viewer.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__lock_viewer.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__lock_viewer.html)
+`spa__lock_viewer.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__lock_viewer.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/spa__lock_viewer.html)
 
-
-💡  2025 for what the `@jaisocx/tree`
-
-json_user_friendly_view__build_data.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__build_data.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__build_data.html)
-
+---
 
 💡  2025 for what the `@jaisocx/tree`
 
-json_user_friendly_view__docker_network.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__docker_network.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__docker_network.html)
+`json_user_friendly_view__build_data.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__build_data.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__build_data.html)
 
+---
+
+💡  2025 for what the `@jaisocx/tree`
+
+`json_user_friendly_view__docker_network.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__docker_network.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/json_user_friendly_view__docker_network.html)
+
+---
 
 ✨  page by clean_start
 
-clean_start_zero__condensed__page_template.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_zero__condensed__page_template.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_zero__condensed__page_template.html)
+`clean_start_zero__condensed__page_template.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_zero__condensed__page_template.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_zero__condensed__page_template.html)
 
+---
 
 ✨  tiny clean_start
 
-clean_start_2026__tiny.html  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__tiny.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__tiny.html)
+`clean_start_2026__tiny.html`  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__tiny.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__tiny.html)
 
+---
 
 ✨  zero clean_start html no.1
 
-clean_start_2026__zero__all_tags.html  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__all_tags.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__all_tags.html)
+`clean_start_2026__zero__all_tags.html`  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__all_tags.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__all_tags.html)
 
+---
 
 ✨  zero clean_start html no.2
 
-clean_start_2026__zero__base.html  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__base.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__base.html)
+`clean_start_2026__zero__base.html`  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__base.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2026__zero__base.html)
 
+---
 
 🌐  2025 lite clean_start
 
-clean_start_2025__lite.html  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2025__lite.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2025__lite.html)
+`clean_start_2025__lite.html`  🌐   [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2025__lite.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/clean_start_2025__lite.html)
 
+---
 
 🌐  2025 Unicode symbols, page review in plan...
 
-unicode_icons__all.html  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__all.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__all.html)
+`unicode_icons__all.html`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__all.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/unicode_icons__all.html)
+
 
 ---
 
