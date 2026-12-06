@@ -53,7 +53,7 @@
 
 ##  testing urls
 
-  >  ✨  the very ease newest sites tools, for the entry level sites learners, too. Hoping no hidden catch by me)) I'm on upgrades, cleanup and code review 8hx5d...
+  >  ✨  the very ease newest sites tools, for the entry level sites learners, too. Hoping no hidden catch by my sites tools)) I'm on upgrades, cleanup and code review 8h x 5d...
 
 📚  the index of the deploid `workspace/cdn_sites/`  🌐  [https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/index.html](https://jaisocx-dockerized-examples.github.io/Sites-Docker-Environment/index.html)
 
