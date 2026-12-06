@@ -436,7 +436,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       }
 
       // transpile modern node version compatible
-      const tsconfigESNextName: any = "tsconfig.ESNext.json";
+      const tsconfigESNextName: any = "tsconfig_ESNext.json";
       const tsconfigESNextPath: any = `${this.absolutePathToProjectRoot}/${tsconfigESNextName}`;
       this.transpileTypescriptSourcesWithPath (
         packagePath,
@@ -454,7 +454,7 @@ export class WorkspaceBuilderCls implements WorkspaceBuilderInterface {
       }
 
       // transpile modern node version compatible
-      const tsconfigCommonJSName: any = "tsconfig.CommonJS.json";
+      const tsconfigCommonJSName: any = "tsconfig_CommonJS.json";
       const tsconfigCommonJSPath: any = `${this.absolutePathToProjectRoot}/${tsconfigCommonJSName}`;
       this.transpileTypescriptSourcesWithPath (
         packagePath,

@@ -1,0 +1,36 @@
+{
+  "author": "ILLIA POLIANSKYI, Jaisocx Inc.",
+  "name": "@jaisocx/ts_tools",
+  "version": "2.1.2",
+  "description": "Central conf files, package.json, node_modules for the entire typescript in the workspace",
+  "keywords": [],
+  "files": [
+    "transpiled/CommonJS",
+    "transpiled/ESNext",
+    "MediaAndStyles/",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./transpiled/CommonJS/index.js",
+  "types": "./transpiled/ESNext/index.d.ts",
+  "module": "./transpiled/ESNext/index.js",
+  "private": false,
+  "exports": {
+    "require": "./transpiled/CommonJS/index.js",
+    "import": "./transpiled/ESNext/index.js"
+  },
+  "scripts": {
+    "https": ". ~/.bashrc; cd \"${IN_DOCKER_WORKSPACE_VOLUME}/ts\" && pwd; NODE_OPTIONS=--openssl-legacy-provider; export NODE_OPTIONS;  node ./node_modules/http-server/bin/http-server -U -d -S -C \"${ssl_cert_path}\" -K \"${private_key_path}\" -p \"${node_https_publish_port}\" \"${node_https_publish_folder}\"",
+    "http_flat": ". ~/.bashrc; cd \"${IN_DOCKER_WORKSPACE_VOLUME}/ts\" && pwd;  node ./node_modules/http-server/bin/http-server -U -d -p \"${node_http_flat_publish_port}\" \"${node_http_flat_publish_folder}\"",
+    "sites_tools_https": ". ~/.bashrc; cd \"${IN_DOCKER_WORKSPACE_VOLUME}/ts\" && pwd; NODE_OPTIONS=--openssl-legacy-provider; export NODE_OPTIONS;  node ./node_modules/http-server/bin/http-server -U -d -S -C \"${ssl_cert_path}\" -K \"${private_key_path}\" -p \"${node_https_sites_tools_publish_port}\" \"${IN_DOCKER_WORKSPACE_VOLUME}/${TYPESCRIPT_PACKAGES}/${node_https_sites_tools_publish_rel_folder}\""
+  },
+  "dependencies": {
+    "@types/node": "^26.6.6",
+    "http-server": "^14.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

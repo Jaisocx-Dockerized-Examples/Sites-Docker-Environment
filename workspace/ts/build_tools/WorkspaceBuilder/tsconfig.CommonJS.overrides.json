@@ -1,9 +1,9 @@
 {
-  "extends": "/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.CommonJS.json",
+  "extends": "/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig_CommonJS.json",
   "compilerOptions": {
     "paths": {
       "node_modules": ["../../node_modules/", "./node_modules/"],
-      "tsconfig.json": ["/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.CommonJS.json"]
+      "tsconfig.json": ["/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig_CommonJS.json"]
     },
     "rootDir": "./src/",
     "declarationDir": "transpiled/CommonJS/",

@@ -46,6 +46,12 @@
 /workspace/env_dc_dinamique/.env_php
 /workspace/env_dc_dinamique/.env_ts
 
+/workspace/ts/sites_environment.json
+/workspace/ts/tsconfig_CommonJS.json
+/workspace/ts/tsconfig_ESNext.json
+/workspace/ts/package.json
+/workspace/ts/package-lock.json
+
 
 
 # -- Prince --

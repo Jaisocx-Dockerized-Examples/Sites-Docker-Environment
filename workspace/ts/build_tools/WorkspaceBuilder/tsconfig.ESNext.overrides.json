@@ -1,9 +1,9 @@
 {
-  "extends": "/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.ESNext.json",
+  "extends": "/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig_ESNext.json",
   "compilerOptions": {
     "paths": {
       "node_modules": ["../../node_modules/", "./node_modules/"],
-      "tsconfig.json": ["/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig.ESNext.json"]
+      "tsconfig.json": ["/opt/jaisocx/sites_docker_environment/workspace/ts/tsconfig_ESNext.json"]
     },
     "rootDir": "./src/",
     "declarationDir": "transpiled/ESNext/",

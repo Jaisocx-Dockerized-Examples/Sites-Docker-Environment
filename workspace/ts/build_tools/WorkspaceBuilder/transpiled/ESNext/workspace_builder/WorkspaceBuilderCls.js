@@ -250,7 +250,7 @@ export class WorkspaceBuilderCls {
                 console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( ESNext Transpiling TypeScript code... )] [Path ( ${packagePath} )]`);
             }
             // transpile modern node version compatible
-            const tsconfigESNextName = "tsconfig.ESNext.json";
+            const tsconfigESNextName = "tsconfig_ESNext.json";
             const tsconfigESNextPath = `${this.absolutePathToProjectRoot}/${tsconfigESNextName}`;
             this.transpileTypescriptSourcesWithPath(packagePath, tsconfigESNextPath, dataJson["locale"]);
         }
@@ -260,7 +260,7 @@ export class WorkspaceBuilderCls {
                 console.log(`Jaisocx Project Builder [${timeStamp}] [Package ( ${dataJson["npm-registry-name"]}/${packageJson.name} )] [Action start ( CommonJS Transpiling TypeScript code... )] [Path ( ${packagePath} )]`);
             }
             // transpile modern node version compatible
-            const tsconfigCommonJSName = "tsconfig.CommonJS.json";
+            const tsconfigCommonJSName = "tsconfig_CommonJS.json";
             const tsconfigCommonJSPath = `${this.absolutePathToProjectRoot}/${tsconfigCommonJSName}`;
             this.transpileTypescriptSourcesWithPath(packagePath, tsconfigCommonJSPath, dataJson["locale"]);
         }
