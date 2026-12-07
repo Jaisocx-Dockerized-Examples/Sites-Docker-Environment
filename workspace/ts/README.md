@@ -57,7 +57,7 @@ K       path
   4_052	 🗂  express
   1_684	 🗂  build_tools
   5_876	 📚  ./
-255_260	 📚  total
+255_260	 📚  sum
 ```
 
 
@@ -77,7 +77,7 @@ K       path
  29_980	 🗂  node_modules
   1_684	 🗂  build_tools
  35_856	 📚  ./
-255_260	 📚  total
+255_260	 📚  sum
 ```
 
 
@@ -98,7 +98,7 @@ K       path
  32_956	 🗂  node_modules
   1_684	 🗂  build_tools
  38_848	 📚  ./
-288_232	 📚  total
+288_232	 📚  sum
 
 ```
 
@@ -122,10 +122,10 @@ K       path
 249_376	 🗂  cloned_repos/jaisocx_sitestools
 249_384	 🗂  cloned_repos
   4_052	 🗂  express
- 37952	 🗂  node_modules
+ 37_952	 🗂  node_modules
   1_684	 🗂  build_tools
- 43864	 📚  ./
-293248	 📚  total
+ 43_864	 📚  ./
+293_248	 📚  sum
 
 ```
 
@@ -141,7 +141,7 @@ bash_5.3    docker a4dc_h523 ts node $ du -c -k -d1 ./node_modules/
 0	./node_modules/.bin
 29976	./node_modules/typescript
 29980	./node_modules/
-29980	total
+29980	sum
 
 ```
 
@@ -157,7 +157,7 @@ bash_5.3    docker a4dc_h523 ts node $ du -c -k -d1 ./node_modules/
 0	./node_modules/.bin
 29976	./node_modules/typescript
 32956	./node_modules/
-32956	total
+32956	sum
 
 ```
 
@@ -179,16 +179,11 @@ bash_5.3    docker a4dc_h523 ts node $ du -c -k -d1 ./node_modules/
 4972	./node_modules/http-server
 29976	./node_modules/typescript
 37952	./node_modules/
-37952	total
-
-
-
+37952	sum
 ```
 
 
 ---
-
-
 
 
 

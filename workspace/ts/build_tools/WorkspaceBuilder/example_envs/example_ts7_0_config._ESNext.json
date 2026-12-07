@@ -34,9 +34,9 @@
     "skipDefaultLibCheck": true,
 
     "pretty": true,
-    "listEmittedFiles": true,
+    "listEmittedFiles": false,
     "listFiles": false,
-    "diagnostics": true,
+    "diagnostics": false,
     "extendedDiagnostics": false,
     "explainFiles": false,
     "traceResolution": false,
