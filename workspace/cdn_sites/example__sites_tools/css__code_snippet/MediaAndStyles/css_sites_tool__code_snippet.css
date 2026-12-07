@@ -410,7 +410,7 @@
 
 
 /* set props: --code_snippet-- */
-.sites_tools .CodeSnippetHolder.scrolls {
+.sites_tools .CodeSnippetHolder {
     /**  in calculations:
       --code_snippet_lines_qty
       --code_snippet--padding-*
