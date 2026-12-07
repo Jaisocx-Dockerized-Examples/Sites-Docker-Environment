@@ -1,9 +1,9 @@
-#/bin/bash
+#!/bin/bash
 
   this_folder="$(realpath "$(dirname "$0")")"
 
-  dockerfiles_backups="dockerfiles_backups"
   env_backups="env_backups"
+  dockerfiles_backups="${env_backups}/dockerfiles_backups"
 
   backup_folder="${this_folder}/${dockerfiles_backups}"
 #; creates folder for backups of Dockerfile(s)
@@ -16,9 +16,6 @@
 
 #; creates folder for backups of .env files
   mkdir -p "${backup_folder}"
-
-
-
 
 
 
@@ -59,8 +56,6 @@
     fi
 
   done;
-
-
 
 
 
@@ -107,7 +102,7 @@
   )
 
   for fname_env in ${envs[@]}; do
-    fname_example="example_$(printf "%s" "$fname_env" | cut -d'.' -f2- | xargs)"
+    fname_example="envs/example_envs/example_$(printf "%s" "$fname_env" | cut -d'.' -f2- | xargs).env"
     echo -e "[env] [${fname_env}]: cp ./${fname_example} => ${fname_env}"
 
     #; confs backup
@@ -127,11 +122,11 @@
 #; copies docker-compose.yml from example
 #;  in the root of the project
   ymls=(
-    "docker-compose.yml"
+    "compose.yml"
   )
 
   for fname_env in ${ymls[@]}; do
-    fname_example="example_${fname_env}"
+    fname_example="envs/example_envs/example_docker_${fname_env}"
     echo -e "[Docker Compose] [${fname_env}]: cp ./${fname_example} => ${fname_env}"
 
     #; confs backup
@@ -187,7 +182,7 @@
   fi
 
   #; copies .env from example for a4dc Jaisocx command line tool
-  command_folder_envs="cmd"
+  command_folder_envs="command/dc_a4"
   command_envs=(
     ".env_a4dc"
   )
@@ -215,20 +210,20 @@
 
 
   #; README a4dc security in folder "./commandsecurity"
-  if [ ! -e "${this_folder}/commandsecurity" ]; then
-    mkdir -p "${this_folder}/commandsecurity"
-    touch "${this_folder}/commandsecurity/README.md"
+  if [ ! -e "${this_folder}/command/security" ]; then
+    mkdir -p "${this_folder}/command/security"
+    touch "${this_folder}/command/security/README.md"
 
-    echo -e "# A4DC Security\n\n" >> "${this_folder}/commandsecurity/README.md"
-    echo -e "Passwords examples reside in folder `./commandexample_a4dc_security` \n\n" >> "${this_folder}/commandsecurity/README.md"
-    echo -e "\n\n" >> "${this_folder}/commandsecurity/README.md"
+    echo -e "# A4DC Security\n\n" >> "${this_folder}/command/security/README.md"
+    echo -e "Passwords examples reside in folder `./command/example_a4dc_security` \n\n" >> "${this_folder}/command/security/README.md"
+    echo -e "\n\n" >> "${this_folder}/command/security/README.md"
 
-    chmod -R 740 "${this_folder}/commandsecurity"
+    chmod -R 740 "${this_folder}/command/security"
   fi
 
 
   #; copies passwords example files in the example_a4dc_security folder
-  a4dc_security_folder_example="commandexample_a4dc_security"
+  a4dc_security_folder_example="command/example_a4dc_security"
   a4dc_pwds=(
     ".owner_pwd"
     ".user_pwd"
@@ -249,34 +244,6 @@
     if [ -e "${this_folder}/${a4dc_security_folder_example}/${fname_env}" ]; then
       cp "${this_folder}/${a4dc_security_folder_example}/${fname_env}"  "${backup_folder}/example_a4dc_security/bckp${fname_env}"
     fi
-
-  done;
-  echo -e "\n"
-
-
-
-#; PHP: copies php service .envs from examples
-  php_folder_envs="docker_compose/PHP"
-  php_envs=(
-    ".env_php_composer"
-    ".env_php_fpm"
-  )
-
-  if [ ! -e "${backup_folder}/${php_folder_envs}" ]; then
-    mkdir -p "${backup_folder}/${php_folder_envs}"
-  fi
-
-  for fname_env in ${php_envs[@]}; do
-
-    fname_example="example_$(printf "%s" "$fname_env" | cut -d'.' -f2- | xargs)"
-    echo -e "[PHP] [${fname_env}]: cp ./${php_folder_envs}/${fname_example} => ${fname_env}"
-
-    #; confs backup
-    if [ -e "${this_folder}/${php_folder_envs}/${fname_env}" ]; then
-      cp "${this_folder}/${php_folder_envs}/${fname_env}"  "${backup_folder}/${php_folder_envs}/bckp${fname_env}"
-    fi
-
-    cp "${this_folder}/${php_folder_envs}/${fname_example}"  "${this_folder}/${php_folder_envs}/${fname_env}"
 
   done;
   echo -e "\n"
@@ -499,7 +466,7 @@
 
 
 #; js libraries: package.json from examples
-  cdn_installs_folder="workspace/cdn_sites/node_cdn_installs"
+  cdn_installs_folder="workspace/cdn_node_installs"
   package_json=(
     "package.json"
     "package-lock.json"
@@ -557,7 +524,7 @@
 #; installs to cdn js libraries from inet
 #;   if yarn installed on Host OS
 #;   or, may install later in "ts" dockerized nodejs service.
-  cd "${this_folder}/workspace/cdn_sites/node_cdn_installs"
+  cd "${this_folder}/workspace/cdn_sites/cdn_node_installs"
   yarn install
   # npm install
 

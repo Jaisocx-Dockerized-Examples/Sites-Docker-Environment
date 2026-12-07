@@ -1,4 +1,4 @@
-#!/bin/bash
+#/bin/bash
 
 # Jaisocx Sites Server doesn't set this env variable,
 #    needs to type inn, in the `docker_compose/Jaisocx_SitesServer/http/etc/server.properties`
