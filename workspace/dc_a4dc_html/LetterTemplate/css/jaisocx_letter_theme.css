@@ -6,6 +6,7 @@
   --letter_print--rem: 10px;
 
 
+
   /** ------------------------------------------------
   *   Page sizes
   * --------------------------------------------------
@@ -14,8 +15,8 @@
   --letter_print--max-width:                              210mm; /* A4 210mm × 297mm */
   --page--block_content--width:                           79.37rem; /* A4 210mm × 297mm */
 
-  --page--block_content--padding:                         7rem 5rem 0rem 9rem;
-  --letter_print--block_content--padding:                 5rem 5rem 0rem 9rem;
+  --page--block_content--padding:                         7rem 9rem 0rem 14.5rem;
+  --letter_print--block_content--padding:                 20mm 20mm 20mm 40mm;
 
   --letter--address_contact--margin:                      0.5rem 0 0.5rem 0;
   --letter--address_line--margin:                         0 0 0.3rem 0;
@@ -39,33 +40,33 @@
   --letter--address--font-family:                         var(--clean_start--sans--font-family, "Arial");
 
 
-  --clean_start--all_tags--font-size:                     0.9rem;
-  --clean_start--all_tags--line-height:                   1.2rem;
+  --clean_start--all_tags--line-height:                   1.4rem;
+  --clean_start--all_tags--font-size:                     0.95rem;
   --clean_start--all_tags--letter-spacing:                0;
   --clean_start--all_tags--color:                         black;
 
 
-  --letter--address_contact--font-size:                   0.9rem;
-  --letter--address_contact--line-height:                 1.2rem;
+  --letter--address_contact--line-height:                 1.4rem;
+  --letter--address_contact--font-size:                   0.95rem;
 
-  --letter--address--font-size:                           0.85rem;
-  --letter--address--line-height:                         1.2rem;
+  --letter--address--line-height:                         1.4rem;
+  --letter--address--font-size:                           0.95rem;
   --letter--address--letter-spacing:                      0.003rem;
 
-  --letter--address_line--font-size:                      0.85rem;
-  --letter--address_line--line-height:                    1.2rem;
+  --letter--address_line--line-height:                    1.4rem;
+  --letter--address_line--font-size:                      0.95rem;
 
-  --letter--theme--font-size:                             1rem;
-  --letter--theme--line-height:                           1.4rem;
+  --letter--theme--line-height:                           1.9rem;
+  --letter--theme--font-size:                             1.24rem;
   --letter--theme--letter-spacing:                        0.016rem;
 
-  --clean_start--p--font-size:                            1.2rem;
-  --clean_start--p--line-height:                          1.2rem;
+  --clean_start--p--line-height:                          1.4rem;
+  --clean_start--p--font-size:                            1.4rem;
 
-  --clean_start--p_tags--font-size:                       0.85rem;
-  --clean_start--p_tags--line-height:                     0.85rem;
+  --clean_start--p_tags--line-height:                     1.4rem;
+  --clean_start--p_tags--font-size:                       0.95rem;
   --clean_start--p_tags--letter-spacing:                  0.003rem;
-
+  --clean_start--p_tags--margin:                          0 0.25rem 0 0;
 
 
   /** ------------------------------------------------
