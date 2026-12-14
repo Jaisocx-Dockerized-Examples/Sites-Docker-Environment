@@ -53,6 +53,11 @@
 /workspace/ts/package-lock.json
 
 
+# -- @planned to add in year AD 2027 --
+#      docker Alpine command line profile planned to publsh like "example_profile", too. works for command line "profile" --
+# /docker_compose/**/docker/templates/profile
+
+
 
 # -- Prince --
 /docker_compose/Prince/args_yml_docker

@@ -1,4 +1,4 @@
-#!/bin/bash
+#/bin/bash
 
   this_folder="$(realpath "$(dirname "$0")")"
 
