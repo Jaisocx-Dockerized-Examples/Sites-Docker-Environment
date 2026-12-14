@@ -1,5 +1,11 @@
 #/bin/bash
 
+# TYPING_PROMPT_SYMBOL='$ '
+# PS1='\n\s_\v    docker ${WORKSPACE_NAME} ts \u ${TYPING_PROMPT_SYMBOL}'
+# PS1='\s \$ '
+
+
+
 # Jaisocx Sites Server doesn't set this env variable,
 #    needs to type inn, in the `docker_compose/Jaisocx_SitesServer/http/etc/server.properties`
 # -- php_fpm --
@@ -22,5 +28,11 @@ dyn_composer_reload=false
 # dynamic turns on php extensions on docker compose start
 dyn_composer_on=true
 dyn_xdebug_on=true
+
+
+# cd ~
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd && ls -la .
 
 

@@ -3,12 +3,14 @@
 TYPING_PROMPT_SYMBOL='$ '
 PS1='\n\s_\v    docker ${WORKSPACE_NAME} ts \u ${TYPING_PROMPT_SYMBOL}'
 
+# cd ~
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd && ls -la .
+cd "${IN_DOCKER_WORKSPACE_VOLUME}/ts/"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}/${TYPESCRIPT_PACKAGES}/"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}/${TYPESCRIPT_PACKAGES}/${node_https_sites_tools_publish_rel_folder}/"
+
+
 . "${IN_DOCKER_WORKSPACE_VOLUME}/env_dc_dinamique/.env_ts"
-
-
-
-# cd ~ && pwd
-# cd "${IN_DOCKER_WORKSPACE_VOLUME}/ts" && pwd
-cd "${IN_DOCKER_WORKSPACE_VOLUME}/${TYPESCRIPT_PACKAGES}/${node_https_sites_tools_publish_rel_folder}/" && pwd && ls -la .
-
 

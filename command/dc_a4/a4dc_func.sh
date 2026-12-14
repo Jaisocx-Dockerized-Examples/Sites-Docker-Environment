@@ -2,18 +2,19 @@
 
 a4dc_func() {
 
-  local doc_name="$1"
-  local letter_name="$2"
-  local author="$3"
-  local creator="$4"
-  local user_pwd="$5"
-  local owner_pwd="$6"
-  local html_doc="$7"
-  local page_margin="$8"
-  local workspace="$9"
-  local https_auth_method="${10}"
-  local https_auth_user="${11}"
-  local https_auth_p="${12}"
+  local doc_author="$1"
+  local doc_creator="$2"
+  local doc_title="$3"
+  local doc_name="$4"
+  local letter_name="$5"
+  local html_doc="$6"
+  local user_pwd="$7"
+  local owner_pwd="$8"
+  local page_margin="$9"
+  local workspace="${10}"
+  local https_auth_method="${11}"
+  local https_auth_user="${12}"
+  local https_auth_p="${13}"
 
   jaisocx_port_internal_network=8447
 
@@ -25,13 +26,13 @@ a4dc_func() {
 #  prince --media=print-for-screen "http://${JAISOCX_DOMAIN_NAME}:${JAISOCX_HTTP_FLAT_PORT}/Letters/${letter_name}/${html_doc}" \
   prince --media=print-for-screen "https://${JAISOCX_DOMAIN_NAME}:${jaisocx_port_internal_network}/Letters/${letter_name}/${html_doc}" \
       -o "${workspace}/gen/${doc_name}${letter_name}.pdf" \
-      --pdf-title "${letter_name}" \
-      --pdf-subject "${letter_name}" \
-      --pdf-author "${author}" \
-      --pdf-creator "${creator}" \
-      --auth-user="${https_auth_user}" \
-      --auth-password="${https_auth_p}" \
-      --auth-method="${https_auth_method}" \
+      --pdf-author "${doc_author}" \
+      --pdf-creator "${doc_creator}" \
+      --pdf-title "${doc_title}" \
+      --pdf-subject "${doc_title}" \
+      --auth-user "${https_auth_user}" \
+      --auth-password "${https_auth_p}" \
+      --auth-method "${https_auth_method}" \
       --encrypt \
       --key-bits 40 \
       --owner-password "${owner_pwd}" \

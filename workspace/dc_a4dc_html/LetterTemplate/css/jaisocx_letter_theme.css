@@ -20,8 +20,8 @@
 
   --letter--address_contact--margin:                      0.5rem 0 0.5rem 0;
   --letter--address_line--margin:                         0 0 0.3rem 0;
-  --letter--address--margin:                              0 0 9rem 0;
-  --letter--theme--margin:                                0 0 3rem 0;
+  --letter--address--margin:                              0 0 0 0;
+  --letter--theme--margin:                                5rem 0 1.4rem 0;
   --letter--letter_text_block--margin:                    0 0 0 0;
   --clean_start--p--margin:                               1rem 0 0 0;
   --letter--regards--margin:                              2rem 0 0 0;

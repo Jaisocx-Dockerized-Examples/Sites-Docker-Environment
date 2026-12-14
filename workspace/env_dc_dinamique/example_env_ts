@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# TYPING_PROMPT_SYMBOL='$ '
+# PS1='\n\s_\v    docker ${WORKSPACE_NAME} ts \u ${TYPING_PROMPT_SYMBOL}'
+# PS1='\s \$ '
+
+
+
 #; -----------------------------------------------
 #; PORTS Dockerfile
 #; -----------------------------------------------
@@ -28,21 +34,13 @@
 
 
 
-
-
-TYPING_PROMPT_SYMBOL='$ '
-PS1='\n\s_\v    docker ${WORKSPACE_NAME} ts \u ${TYPING_PROMPT_SYMBOL}'
-# PS1='\s \$ '
-
-
-
 # -- DEVELOPMENT MODE --
 # turns on echo to console, seen in console on command: $_ docker compose -f <filename of compose.yml> logs <service name>
 WHETHER_DEV_MODE="true"
 
 # ts dynamique .env offline setting:
 NODE_INSTALL_TARBALL_RELOAD=false
-
+NODE_MODULES_FORCE_REINSTALL=no
 
 
 private_key_path="/opt/jaisocx/sites_docker_environment/workspace/https_keys/Basetasks_site/2026_2027_Basetasks_site/2026_2027_basetasks_site.key"
@@ -79,5 +77,14 @@ express_secure_publish_port=9443
 
 start_express_flat=true
 express_publish_port=3000
+
+
+# cd ~
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd && ls -la .
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}/ts/"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}/${TYPESCRIPT_PACKAGES}/"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}/${TYPESCRIPT_PACKAGES}/${node_https_sites_tools_publish_rel_folder}/"
 
 

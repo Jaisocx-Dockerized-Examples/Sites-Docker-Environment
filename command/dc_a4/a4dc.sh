@@ -12,7 +12,7 @@
   script_sources="
       . \"/home/${USER_A4DC_NAME}/.bashrc\"
       ${func_contents}
-      a4dc_func \"${doc_name}\" \"${letter_name}\" \"${Author}\" \"${Creator}\" \"${user_pwd}\" \"${owner_pwd}\" \"${letter_doc}\" \"${page_margin}\" \"${IN_DOCKER_WORKSPACE_VOLUME}\" \"${https_auth_method}\" \"${https_auth_user}\" \"${https_auth_p}\"
+      a4dc_func \"${Author}\" \"${Creator}\" \"${Title}\" \"${doc_name}\" \"${letter_name}\" \"${letter_doc}\" \"${user_pwd}\" \"${owner_pwd}\" \"${page_margin}\" \"${IN_DOCKER_WORKSPACE_VOLUME}\" \"${https_auth_method}\" \"${https_auth_user}\" \"${https_auth_p}\"
   "
 
 

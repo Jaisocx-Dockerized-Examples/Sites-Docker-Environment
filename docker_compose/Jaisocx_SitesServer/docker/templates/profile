@@ -4,8 +4,10 @@ TYPING_PROMPT_SYMBOL='$ '
 PS1='\n\s_\v    docker ${WORKSPACE_NAME} jaisocx \u ${TYPING_PROMPT_SYMBOL}'
 
 # cd ~
-cd "${IN_DOCKER_WORKSPACE_VOLUME}"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}"
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd
+# cd "${IN_DOCKER_WORKSPACE_VOLUME}" && pwd && ls -la .
+
 
 . "${IN_DOCKER_WORKSPACE_VOLUME}/env_dc_dinamique/.env_jaisocx"
-
 

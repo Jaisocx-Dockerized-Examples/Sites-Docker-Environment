@@ -960,17 +960,17 @@ fi
             # npm install
             if [[ "${NODE_MODULES_FORCE_REINSTALL}" == "true" ]]; then
 
-              if [ -e "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/ProjectBuilder/node_modules" ]; then
-                rm -r -f "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/ProjectBuilder/node_modules"
+              if [ -e "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/WorkspaceBuilder/node_modules" ]; then
+                rm -r -f "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/WorkspaceBuilder/node_modules"
 
-                rm -r -f "${IN_DOCKER_WORKSPACE_VOLUME}/cdn_sites/node_cdn_installs/node_modules"
+                rm -r -f "${IN_DOCKER_WORKSPACE_VOLUME}/cdn_node_installs/node_modules"
               fi
 
             fi
 
-            sudo -u ${USER_NAME} /bin/bash -c ". /home/${USER_NAME}/.bashrc; cd "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/ProjectBuilder"; npm i "
+            sudo -u ${USER_NAME} /bin/bash -c ". /home/${USER_NAME}/.bashrc; cd "${IN_DOCKER_WORKSPACE_VOLUME}/ts/build_tools/WorkspaceBuilder"; npm i "
 
-            sudo -u ${USER_NAME} /bin/bash -c ". /home/${USER_NAME}/.bashrc; cd "${IN_DOCKER_WORKSPACE_VOLUME}/cdn_sites/node_cdn_installs"; npm i --install-strategy=hoisted --omit=dev "
+            sudo -u ${USER_NAME} /bin/bash -c ". /home/${USER_NAME}/.bashrc; cd "${IN_DOCKER_WORKSPACE_VOLUME}/cdn_node_installs"; npm i --install-strategy=hoisted --omit=dev "
         fi
 
         echo -e "node_modules install finish. \n"

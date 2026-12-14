@@ -14,6 +14,43 @@ const textEncoder = ( new TextEncoder() );
 // const compressionGgip = zlib.createGzip();
 
 
+// Age = delta-seconds, for example, 2. if max-age set 1_000, no sence for a request until Age over 1_000.
+// Cache-Control: max-age=5
+// Expires = HTTP-date
+// request: Cache-Control: max-age=5
+// request: Cache-Control: no-cache
+// s-maxage overrides    max-age
+
+
+
+/*
+  Sun, 06 Nov 1994 08:49:37 GMT    ; IMF-fixdate
+
+  IMF-fixdate  = day-name "," SP date1 SP time-of-day SP GMT
+  ; fixed length/zone/capitalization subset of the format
+  ; see Section 3.3 of [RFC5322]
+
+  day-name     = %s"Mon" / %s"Tue" / %s"Wed"
+               / %s"Thu" / %s"Fri" / %s"Sat" / %s"Sun"
+
+  date1        = day SP month SP year
+               ; e.g., 02 Jun 1982
+
+  day          = 2DIGIT
+  month        = %s"Jan" / %s"Feb" / %s"Mar" / %s"Apr"
+               / %s"May" / %s"Jun" / %s"Jul" / %s"Aug"
+               / %s"Sep" / %s"Oct" / %s"Nov" / %s"Dec"
+  year         = 4DIGIT
+
+  GMT          = %s"GMT"
+
+  time-of-day  = hour ":" minute ":" second
+               ; 00:00:00 - 23:59:60 (leap second)
+
+  hour         = 2DIGIT
+  minute       = 2DIGIT
+  second       = 2DIGIT
+*/
 
 
 
@@ -99,15 +136,47 @@ const jaisocxExpressOpts = {
      "content_type": "text/html; charset=utf8",
      "data": "  <block>\n    <h1> Sveta,   🇨🇦  privet! </h1>\n    <p> доброе утро. </p>\n    </block>\n  "
     },
-    "json_example_a": {
-     "url": "/helloworld/",
-     "art": "json",
-     "data": { 'message': 'Hello World!' }
-    },
     "favicon": {
-     "url": "/favicon.ico",
-     "art": "file",
-     "data": "/cdn_sites/favicon/Icon_Jaisocx.ico"
+      "url": "/favicon.ico",
+      "art": "file",
+      "data": "/cdn_sites/favicon/Icon_Jaisocx.ico",
+      "cdn_cache_politique": "lts"
+    },
+    "json_example_a": {
+      "url": "/helloworld/",
+      "art": "json",
+      "data": { 'message': 'Hello World!' },
+      "cdn_cache_politique": {
+        "idea_line1": "just like an idea for ExpressOpts cache conf. the name hints to, that cdn administration brings to, either, to site's high load enterprise mode. Always UTC for having that easier. Without keyword UTC is exception thrown, telling UTC TimeZone, then have to think twice.",
+        "idea_line2": "the idea, very very few json keys, later we shall see whether just one json key or every, or same like response header, or explaining json key name.",
+        "idea_line3": "Just one keyword expires, max-age for those know http, keyword timeout for those know js",
+        "idea_line4": "I guess, then, every, and the js method thinks cleaver, that was date_timestamp or timeout. max-age, expires, expires_in_timeout, expires_after_date.",
+        "idea_line5": "For the DevOps, it's clear in ExpressOpts, after he has set the keys due to documentation very precise, like expires_in_timeout, expires_after_date.  Same expires keyword. Just expires keyword works, too.",
+        "url": {
+          "id": "https://express.basetasks.site:9445/helloworld/",
+          "publish_start": "AD 2026.10.20 12:30:00 UTC",
+          "expires_explained": "Always AD or IS or JP, always UTC. expires: AD 2026.10 UTC ( 31 Oct 23:30 UTC another month, Nov in TZ +2h 01:30 ). Just expires works, too. expires: AD 2029 UTC or 2y works, too.",
+          "expires_in_timeout": "2 years",
+          "max-age": "2 years, or 2y, 6mo, 30d, 12h, 1mi, 1s. In http/1.1 max-age set in seconds.",
+          "expires_after_date_1": "AD 2026 UTC",
+          "expires_after_date_2": "AD 2026.10 UTC",
+          "expires_after_date_3": "AD 2026.10.20 12:30:00 UTC",
+          "comment": "for example in your Express opts just one json key, expires, or expires_after, or expires_after_date, any timestamp precision, however AD or IS or JP always, UTC always. 31 Oct 23:30 UTC another month, Nov in TZ +2h 01:30"
+        },
+        "data": {
+          "since": "2026.12.12 09:30:00.000 UTC",
+          "update": "2026.12.12 09:30:00.000 UTC",
+          "bytsize_gzip": 500,
+          "bytesize_enc": 3125,
+          "bytesize_src": 2048,
+          "checksum_src": "dfnjerhgu5i4oeiuhgjeknjvke45ghe4o839h42oi4h2fng4j2ng",
+          "mime_type": "application/json",
+          "src_charset": "utf8",
+          "publish_charset": "utf8",
+          "compression": "gzip",
+          "transfer_encoding": ""
+        }
+      }
     },
     "clean_start_fonts": {
       "url": "/clean_start_zero/fonts.css",
