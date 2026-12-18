@@ -284,7 +284,7 @@ art:html_in_template route example  🌐  [https://local.basetasks.site:9445/fun
 ---
 
 
-Have a nice day, Jaisocx Inc. Software Architect Illia Polianskyi
+Have a nice day, Jaisocx Inc. Software Architect I. P.
 
 
 

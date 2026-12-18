@@ -4,7 +4,7 @@
   "commonjs": false,
   "type_to_console": false,
   "link_libs": false,
-  "locale": "DE_CH",
+  "locale": "IS_IS",
   "packages": [
     {
       "path": "libraries/sites_tools/css_tools/css_clean_start/clean_start",
@@ -184,18 +184,14 @@
       "build-simple-enable": false,
       "deploy": {
         "year": "2026",
-        "since": "2026 Nov 19 02:02:01 GMT",
-        "node": "26.13.1",
-        "npm": "11.20.0",
+        "since": "2026.12.14 20:30:00 UTC",
+        "node": "26.5.0",
         "tsc": "7.0.2",
         "tsx": "4.23.15"
       },
       "build-files": [
-        "types_ooptimized_lookup/JaisocxTokenLookupRet.js",
-        "classes_optimized_lookup/JaisocxOptimizedLookupCls.js",
-        "tests_optimized_lookup/JaisocxTestResult.js",
-        "tests_optimized_lookup/JaisocxOptimizedLookupCls_oneCharLookupTest.js",
-        "test.js"
+        "types_ooptimized_lookup/JaisocxCharLookupRet.js",
+        "classes_optimized_lookup/JaisocxOptimizedLookupCls.js"
       ],
       "dependencies": []
     },

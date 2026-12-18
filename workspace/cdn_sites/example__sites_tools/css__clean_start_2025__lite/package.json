@@ -1,5 +1,5 @@
 {
-  "author": "ILLIA POLIANSKYI, Jaisocx Company",
+  "author": "I. P., Jaisocx Company",
   "name": "@jaisocx/css_clean_start_lite",
   "version": "1.0.3",
   "description": "Css sites resetting default styles with main.css of few hundreds css lines, without 30 css files for media queries of 30 displays sizes",

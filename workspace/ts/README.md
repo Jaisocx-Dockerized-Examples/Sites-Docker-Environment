@@ -187,7 +187,7 @@ bash_5.3    docker a4dc_h523 ts node $ du -c -k -d1 ./node_modules/
 
 
 
-Have a nice day, Jaisocx Inc. Software Architect Illia Polianskyi
+Have a nice day, Jaisocx Inc. Software Architect I. P.
 
 
 

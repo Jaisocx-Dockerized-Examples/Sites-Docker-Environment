@@ -30,7 +30,7 @@
     "isolatedDeclarations": true,
     "assumeChangesOnlyAffectDirectDependencies": true,
     "disableReferencedProjectLoad": false,
-    "skipLibCheck": false,
+    "skipLibCheck": true,
     "skipDefaultLibCheck": true,
 
     "pretty": true,

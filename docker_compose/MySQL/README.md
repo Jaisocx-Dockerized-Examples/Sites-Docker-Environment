@@ -21,7 +21,7 @@
 
 Have a nice day, 
 
-Jaisocx Inc. Software Architect Illia Polianskyi
+Jaisocx Inc. Software Architect I. P.
 
 
 
