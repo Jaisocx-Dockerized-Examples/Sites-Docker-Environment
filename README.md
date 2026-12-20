@@ -28,7 +28,7 @@
 
   >  💡  For a **Site**, several **Docker** services by **Alpine** Image with `.env`, `Dockerfile`, `ENTRYPOINT`, services configurations like `http-conf.xml` and `php-fpm.conf`. Workarounds, tips and tricks.
 
-  >  ✨  Для овладения знаниями в полном объеме и в совершенство. Учим Паверпоинт и макрос Снежинка.
+  >  ✨  Для овладения знаниями в полном объеме и в совершенство.
 
 ---
 
